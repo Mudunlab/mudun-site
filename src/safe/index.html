@@ -25,45 +25,65 @@ button{font:inherit;color:inherit;cursor:pointer}
 .num{font-family:var(--f-num)}
 
 /* ---------- phone survey ---------- */
-.wrap{max-width:480px;margin:0 auto;padding:14px 16px 32px;min-height:100svh;display:flex;flex-direction:column}
-.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.bar{flex:1;height:8px;border-radius:8px;background:var(--soft);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--green);border-radius:8px;transition:width .4s ease}
-.count{font:600 13px var(--f-num);color:var(--ink2);min-width:40px;text-align:left}
+.wrap{max-width:480px;margin:0 auto;padding:14px 16px 28px;min-height:100svh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.back{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-size:18px;line-height:1;flex:none;display:grid;place-items:center}
+.back[disabled]{opacity:.3}
+.route{flex:1;display:flex;align-items:center;justify-content:space-between;position:relative;height:20px}
+.route::before{content:"";position:absolute;inset:50% 4px auto 4px;border-top:2px dashed var(--line);transform:translateY(-50%)}
+.route i{position:relative;width:9px;height:9px;border-radius:50%;background:var(--paper);border:2px solid var(--line);transition:all .3s}
+.route i.d{background:var(--plum);border-color:var(--plum)}
+.route i.c{width:16px;height:16px;background:var(--orange);border-color:#fff;box-shadow:0 0 0 3px rgba(224,106,27,.3)}
+.count{font:600 13px var(--f-num);color:var(--ink2);min-width:38px;text-align:left}
+.chap{align-self:flex-start;display:inline-flex;gap:6px;align-items:center;background:#f6ecf1;color:var(--plum);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700}
 .screen{flex:1;display:flex;flex-direction:column}
 .screen.anim{animation:in .3s ease}
 @keyframes in{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
-h1{font-size:27px;line-height:1.35;margin:18px 0 10px}
-h2{font-size:22px;line-height:1.45;margin:14px 0 4px}
+h1{font-size:28px;line-height:1.35;margin:16px 0 10px}
+h2{font-size:22px;line-height:1.5;margin:12px 0 2px}
 .hint{color:var(--ink2);font-size:14px;margin:0 0 14px;min-height:20px}
-.lead{font-size:17px;line-height:1.7;color:var(--ink2);margin:0 0 16px}
+.lead{font-size:17px;line-height:1.75;color:var(--ink2);margin:0 0 14px}
 .opts{display:flex;flex-direction:column;gap:9px}
-.opt{display:flex;align-items:center;gap:10px;text-align:right;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--paper);font-size:17px;font-weight:600;transition:border-color .15s,background .15s,transform .1s}
+.opt{display:flex;align-items:center;gap:12px;text-align:right;padding:10px 12px;border-radius:16px;border:2px solid var(--line);background:var(--paper);font-size:17px;font-weight:600;transition:border-color .15s,background .15s,transform .1s}
 .opt:active{transform:scale(.98)}
-.opt .box{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:14px;color:#fff}
+.opt .ico{width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:21px;flex:none;transition:background .15s}
+.opt .lab{flex:1;line-height:1.4}
+.opt .box{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:13px;color:#fff}
 .opt.round .box{border-radius:50%}
-.opt.on{border-color:var(--green);background:#e7f6f0}
-.opt.on .box{background:var(--green);border-color:var(--green)}
+.opt.on{border-color:var(--plum);background:#f6ecf1}
+.opt.on .ico{background:#fff}
+.opt.on .box{background:var(--plum);border-color:var(--plum)}
 .opt.on .box::after{content:"✓"}
 .opt.dim{opacity:.45}
-.scale{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
-.scale b{display:block;font-size:17px;margin-bottom:10px}
-.faces{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.face{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 0 6px;font-size:26px;line-height:1;display:flex;flex-direction:column;align-items:center;gap:4px}
-.face small{font:600 11px var(--f-ar);color:var(--ink2)}
-.face.on{border-color:var(--green);background:#e7f6f0}
-.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:6px}
+.sky{position:relative;overflow:hidden;border-radius:20px;padding:16px 14px 14px;margin-bottom:12px}
+.sky b{display:block;font-size:18px;margin-bottom:12px;position:relative}
+.sky.day{background:linear-gradient(165deg,#fff1c9,#ffd591 65%,#f8b76d)}
+.sky.day::before{content:"";position:absolute;left:18px;top:-22px;width:74px;height:74px;border-radius:50%;background:#fff6d8;box-shadow:0 0 0 14px rgba(255,255,255,.35)}
+.sky.night{background:linear-gradient(165deg,#241330,#5b2340);color:#fff}
+.sky.night::before{content:"";position:absolute;left:26px;top:12px;width:34px;height:34px;border-radius:50%;box-shadow:-9px 5px 0 0 #ffe9b0}
+.sky.night::after{content:"";position:absolute;inset:0;background:radial-gradient(1.5px 1.5px at 30% 18%,#fff,transparent),radial-gradient(1.5px 1.5px at 48% 30%,#fff,transparent),radial-gradient(1px 1px at 62% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 80% 24%,#fff,transparent),radial-gradient(1px 1px at 38% 8%,#fff,transparent);opacity:.8;pointer-events:none}
+.faces{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;position:relative;z-index:1}
+.face{border:2px solid transparent;background:rgba(255,255,255,.72);border-radius:14px;padding:9px 0 6px;font-size:27px;line-height:1;display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .15s}
+.face small{font:700 12px var(--f-ar);color:var(--asphalt)}
+.face.on{border-color:var(--orange);background:#fff;transform:translateY(-4px) scale(1.06);box-shadow:0 6px 14px rgba(0,0,0,.18)}
+.ends{display:flex;justify-content:space-between;font-size:12px;margin-top:8px;opacity:.85;position:relative}
 .nav{margin-top:auto;padding-top:18px;display:flex;gap:10px;align-items:center}
-.btn{flex:1;padding:15px;border-radius:14px;border:0;background:var(--asphalt);color:#fff;font-size:18px;font-weight:700}
+.btn{flex:1;padding:15px;border-radius:16px;border:0;background:var(--asphalt);color:#fff;font-size:18px;font-weight:700;text-align:center;text-decoration:none;display:block}
 .btn[disabled]{opacity:.3}
-.btn.green{background:var(--green-deep)}
+.btn.plum{background:var(--plum)}
+.btn.wa{background:#1fa855}
 .ghost{background:none;border:0;color:var(--ink2);font-size:15px;padding:12px 8px;text-decoration:underline;text-underline-offset:4px}
 .pill{display:inline-block;background:var(--plum);color:#fff;border-radius:99px;padding:5px 12px;font-size:13px;font-weight:600}
-.facts{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.hero{border-radius:22px;overflow:hidden;line-height:0;margin-top:4px}
+.hero svg{width:100%;height:auto;display:block}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .facts span{background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;font-size:15px;line-height:1.7}
-.big{font-size:56px;text-align:center;margin:30px 0 0}
-.foot{margin-top:18px;font-size:12px;color:var(--ink2);text-align:center;line-height:1.6}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.7}
+.voice{background:var(--plum);color:#fff;border-radius:20px;padding:16px;margin-bottom:12px}
+.voice b{display:block;font-size:15px;opacity:.85;margin-bottom:10px;font-weight:600}
+.voice span{display:inline-block;background:rgba(255,255,255,.14);border-radius:12px;padding:8px 12px;margin:0 0 6px 6px;font-size:16px;font-weight:700}
+.big{font-size:52px;text-align:center;margin:18px 0 0}
+.foot{margin-top:14px;font-size:12px;color:var(--ink2);text-align:center;line-height:1.6}
 
 /* ---------- live screen ---------- */
 body.live{background:#f6f1e7;overflow:hidden}
@@ -118,81 +138,100 @@ const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 const Q=[
- {k:'modes',multi:true,t:'كيف بتتنقّلي عادةً بعمّان؟',h:'اختاري كل اللي بينطبق',o:[['bus','باص عادي 🚌'],['brt','الباص السريع 🚍'],['service','سرفيس 🚕'],['taxi','تكسي أو تطبيق 🚖'],['car','سيارة 🚗'],['walk','مشي 🚶‍♀️']]},
- {k:'freq',t:'كم مرة بتركبي الباص؟',h:'الباص العادي أو السريع',o:[['daily','تقريباً كل يوم'],['weekly','كل أسبوع'],['rarely','نادراً'],['never','أبداً']]},
- {k:'safe',scale:true,t:'قدّيش بتحسّي بالأمان بالمواصلات العامة؟',h:'من ١ (أبداً) لـ ٥ (كثير)',rows:[['safe_day','بالنهار ☀️'],['safe_night','بعد المغرب 🌙']]},
- {k:'avoid',multi:true,excl:'no',t:'بآخر شهر، غيّرتِ أو لغيتِ مشوار لأنك ما حسّيتِ بالأمان؟',h:'اختاري كل اللي صار',o:[['no','لا، ما صار'],['time','غيّرت الوقت'],['route','غيّرت الطريق أو الوسيلة'],['company','أخدت حدا معي'],['skip','لغيت المشوار']]},
- {k:'where',t:'وين بتحسّي بأقل أمان؟',o:[['stop','وأنا بستنّى بالموقف'],['walk','بالمشي للموقف أو منه'],['crowded','جوّا باص زحمة'],['service','بالسرفيس'],['taxi','بالتكسي أو التطبيق'],['none','ولا مكان']]},
- {k:'worry',multi:true,max:2,t:'شو أكثر إشي بيقلقك بالمواصلات؟',h:'اختاري لحد اثنين',o:[['photo','حدا يصوّرني 📸'],['stare','نظرات أو تعليقات'],['touch','لمس أو احتكاك'],['follow','حدا يلحقني'],['theft','سرقة الموبايل أو الشنطة'],['data','حدا يعرف موقعي أو بياناتي 📍']]},
- {k:'report',t:'لو صار معك إشي، لمين بتحكي أول؟',o:[['driver','السائق'],['police','الشرطة (٩١١)'],['app','شكوى لرؤية عمّان'],['family','أهلي أو صحباتي'],['social','بنشر عالسوشال ميديا'],['nobody','ما بحكي لحدا']]},
- {k:'barrier',multi:true,max:2,excl:'none',t:'شو ممكن يمنعك تبلّغي؟',h:'اختاري لحد اثنين',o:[['where','ما بعرف وين أبلّغ'],['useless','ما رح يصير إشي'],['shame','الخوف من الكلام أو السمعة'],['proof','ما معي دليل'],['time','بياخد وقت وجهد'],['none','ولا إشي، ببلّغ']]},
- {k:'fix',multi:true,max:2,t:'أي تغييرين بيخلّوكِ تركبي الباص أكثر؟',h:'اختاري اثنين',o:[['eta','أعرف متى بيوصل الباص بالضبط ⏱️'],['light','إضاءة أحسن بالمواقف 💡'],['sos','زر طوارئ بالتطبيق 🆘'],['share','مشاركة رحلتي مع أهلي 📍'],['cctv','كاميرات بالباص 🎥'],['staff','موظفات بالباصات والمحطات'],['seats','مقاعد مخصّصة للنساء 💺'],['complain','شكوى سهلة وسريعة 📝']]},
- {k:'app',t:'بتستخدمي تطبيق Vision City Bus؟',o:[['yes','آه، دايماً'],['some','أحياناً'],['no','لا'],['unknown','ما بعرفه']]},
- {k:'knowcomp',t:'بتعرفي إنه فيكِ تقدّمي شكوى أو ملاحظة لرؤية عمّان؟',o:[['yes','آه، بعرف'],['no','لا، أول مرة بعرف']]}
+ {k:'modes',multi:true,t:'كيف بتتنقّلي عادةً بعمّان؟',h:'اختاري كل اللي بينطبق',o:[['bus','باص عادي','🚌'],['brt','الباص السريع','🚍'],['service','سرفيس','🚕'],['taxi','تكسي أو تطبيق','🚖'],['car','سيارة','🚗'],['walk','مشي','🚶‍♀️']]},
+ {k:'freq',t:'كم مرة بتركبي الباص؟',h:'الباص العادي أو السريع',o:[['daily','تقريباً كل يوم','🔁'],['weekly','كل أسبوع','📆'],['rarely','نادراً','🌗'],['never','أبداً','🚫']]},
+ {k:'safe',scale:true,t:'قدّيش بتحسّي بالأمان بالمواصلات العامة؟',h:'اختاري وجه لكل وقت',rows:[['safe_day','بالنهار','day'],['safe_night','بعد المغرب','night']]},
+ {k:'avoid',multi:true,excl:'no',t:'بآخر شهر، غيّرتِ أو لغيتِ مشوار لأنك ما حسّيتِ بالأمان؟',h:'اختاري كل اللي صار',o:[['no','لا، ما صار','✅'],['time','غيّرت الوقت','🕐'],['route','غيّرت الطريق أو الوسيلة','🔀'],['company','أخدت حدا معي','👭'],['skip','لغيت المشوار','❌']]},
+ {k:'where',t:'وين بتحسّي بأقل أمان؟',h:'اختاري واحد',o:[['stop','وأنا بستنّى بالموقف','🚏'],['walk','بالمشي للموقف أو منه','🚶‍♀️'],['crowded','جوّا باص زحمة','🚌'],['service','بالسرفيس','🚕'],['taxi','بالتكسي أو التطبيق','🚖'],['none','ولا مكان','✅']]},
+ {k:'worry',multi:true,max:2,t:'شو أكثر إشي بيقلقك بالمواصلات؟',h:'اختاري لحد اثنين',o:[['photo','حدا يصوّرني','📸'],['stare','نظرات أو تعليقات','👀'],['touch','لمس أو احتكاك','✋'],['follow','حدا يلحقني','👣'],['theft','سرقة الموبايل أو الشنطة','👜'],['data','حدا يعرف موقعي أو بياناتي','📍']]},
+ {k:'report',t:'لو صار معك إشي، لمين بتحكي أول؟',h:'اختاري واحد',o:[['driver','السائق','🧑‍✈️'],['police','الشرطة (٩١١)','🚓'],['app','شكوى لرؤية عمّان','📱'],['family','أهلي أو صحباتي','👨‍👩‍👧'],['social','بنشر عالسوشال ميديا','📣'],['nobody','ما بحكي لحدا','🤐']]},
+ {k:'barrier',multi:true,max:2,excl:'none',t:'شو ممكن يمنعك تبلّغي؟',h:'اختاري لحد اثنين',o:[['where','ما بعرف وين أبلّغ','❓'],['useless','ما رح يصير إشي','🤷‍♀️'],['shame','الخوف من الكلام أو السمعة','🗣️'],['proof','ما معي دليل','📄'],['time','بياخد وقت وجهد','⏳'],['none','ولا إشي، ببلّغ','💪']]},
+ {k:'fix',multi:true,max:2,t:'أي تغييرين بيخلّوكِ تركبي الباص أكثر؟',h:'اختاري اثنين',o:[['eta','أعرف متى بيوصل الباص بالضبط','⏱️'],['light','إضاءة أحسن بالمواقف','💡'],['sos','زر طوارئ بالتطبيق','🆘'],['share','مشاركة رحلتي مع أهلي','📍'],['cctv','كاميرات بالباص','🎥'],['staff','موظفات بالباصات والمحطات','👩‍✈️'],['seats','مقاعد مخصّصة للنساء','💺'],['complain','شكوى سهلة وسريعة','📝']]},
+ {k:'app',t:'بتستخدمي تطبيق <bdi dir="ltr" style="white-space:nowrap">Vision City Bus</bdi>؟',h:'تطبيق رؤية عمّان للنقل',o:[['yes','آه، دايماً','📲'],['some','أحياناً','👌'],['no','لا','✖️'],['unknown','ما بعرفه','❔']]},
+ {k:'knowcomp',t:'بتعرفي إنه فيكِ تقدّمي شكوى أو ملاحظة لرؤية عمّان؟',h:'آخر سؤال',o:[['yes','آه، بعرف','👍'],['no','لا، أول مرة بعرف','💡']]}
 ];
-const LABEL={};Q.forEach(q=>{(q.o||[]).forEach(([v,l])=>LABEL[q.k+':'+v]=l.replace(/\s*[\u{1F000}-\u{1FFFF}☀-➿️]+/gu,'').trim())});
-
+const LABEL={};Q.forEach(q=>{(q.o||[]).forEach(([v,l])=>LABEL[q.k+':'+v]=l)});
+const CHAP=[['إنتِ والطريق','🧭',2],['إحساسك بالأمان','💭',6],['لو صار إشي','📣',8],['شو الحل؟','🔧',11]];
+const HERO=`<svg viewBox="0 0 400 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="موقف باص وقت الغروب"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1b3f"/><stop offset=".55" stop-color="#8c3a4e"/><stop offset="1" stop-color="#f08a3c"/></linearGradient><radialGradient id="l" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient></defs>
+<rect width="400" height="170" fill="url(#g)"/><circle cx="330" cy="38" r="14" fill="#ffe9b0"/><circle cx="324" cy="34" r="13" fill="#4a2046"/>
+<g fill="#fff" opacity=".8"><circle cx="60" cy="24" r="1.2"/><circle cx="120" cy="40" r="1"/><circle cx="200" cy="18" r="1.3"/><circle cx="262" cy="46" r="1"/><circle cx="370" cy="70" r="1"/></g>
+<g fill="#2a1430" opacity=".75"><rect x="0" y="96" width="46" height="60"/><rect x="40" y="82" width="38" height="74"/><rect x="74" y="104" width="52" height="52"/><rect x="250" y="90" width="44" height="66"/><rect x="290" y="76" width="40" height="80"/><rect x="326" y="100" width="74" height="56"/></g>
+<g fill="#ffd98a" opacity=".85"><rect x="50" y="92" width="5" height="6"/><rect x="62" y="104" width="5" height="6"/><rect x="300" y="88" width="5" height="6"/><rect x="312" y="102" width="5" height="6"/><rect x="262" y="102" width="5" height="6"/><rect x="90" y="114" width="5" height="6"/><rect x="346" y="112" width="5" height="6"/></g>
+<rect y="140" width="400" height="30" fill="#1d0f22"/><path d="M0 155h400" stroke="#f3eee4" stroke-width="2" stroke-dasharray="14 12" opacity=".5"/>
+<circle cx="236" cy="62" r="44" fill="url(#l)"/><path d="M236 142V64h-22" fill="none" stroke="#f3eee4" stroke-width="3" stroke-linecap="round"/><rect x="204" y="60" width="14" height="6" rx="3" fill="#ffe9a8"/>
+<path d="M176 142V84" stroke="#f3eee4" stroke-width="3" stroke-linecap="round"/><rect x="160" y="70" width="32" height="24" rx="5" fill="#e06a1b"/><rect x="167" y="76" width="18" height="9" rx="2" fill="#fff"/><circle cx="170" cy="89" r="1.8" fill="#fff"/><circle cx="182" cy="89" r="1.8" fill="#fff"/>
+<g fill="#f3eee4"><circle cx="206" cy="103" r="6"/><path d="M196 142c0-18 4-30 10-30s10 12 10 30z"/></g></svg>`;
 
 /* ================= phone survey ================= */
 function survey(){
   const A={};let i=-1,shown=-2;
   const root=document.getElementById('app');
+  const FACES=[['😟','١'],['🙁','٢'],['😐','٣'],['🙂','٤'],['😌','٥']];
   const draw=()=>{
     if(i<0)return intro();
     if(i>=Q.length)return done();
-    const q=Q[i],pct=Math.round(100*i/Q.length);
+    const q=Q[i],ci=CHAP.findIndex(c=>i<c[2]),c=CHAP[ci];
     let body='';
     if(q.scale){
-      body=q.rows.map(([k,l])=>`<div class="scale"><b>${l}</b><div class="faces">${[['😟','١'],['🙁','٢'],['😐','٣'],['🙂','٤'],['😌','٥']].map(([f,n],j)=>`<button class="face${A[k]==j+1?' on':''}" data-s="${k}" data-v="${j+1}">${f}<small>${n}</small></button>`).join('')}</div><div class="ends"><span>ما بحس بأمان أبداً</span><span>بحس بأمان كثير</span></div></div>`).join('');
+      body=q.rows.map(([k,l,sky])=>`<div class="sky ${sky}"><b>${l}</b><div class="faces">${FACES.map(([f,n],j)=>`<button class="face${A[k]==j+1?' on':''}" data-s="${k}" data-v="${j+1}">${f}<small>${n}</small></button>`).join('')}</div><div class="ends"><span>ما بحس بأمان أبداً</span><span>بحس بأمان كثير</span></div></div>`).join('');
     }else{
       const sel=q.multi?(A[q.k]||[]):[A[q.k]];
       const full=q.max&&sel.length>=q.max;
-      body=`<div class="opts">${q.o.map(([v,l])=>{const on=sel.includes(v);return `<button class="opt${q.multi?'':' round'}${on?' on':''}${full&&!on?' dim':''}" data-v="${v}"><span class="box"></span><span>${l}</span></button>`}).join('')}</div>`;
+      body=`<div class="opts">${q.o.map(([v,l,e])=>{const on=sel.includes(v);return `<button class="opt${q.multi?'':' round'}${on?' on':''}${full&&!on?' dim':''}" data-v="${v}"><span class="ico">${e||''}</span><span class="lab">${l}</span><span class="box"></span></button>`}).join('')}</div>`;
     }
     const ready=q.scale?q.rows.every(([k])=>A[k]):q.multi?(A[q.k]||[]).length>0:!!A[q.k];
-    root.innerHTML=`<div class="wrap"><div class="top"><div class="bar"><i style="width:${pct}%"></i></div><div class="count num">${AR(i+1)}/${AR(Q.length)}</div></div>
-      <div class="screen${shown!==i?' anim':''}"><h2>${q.t}</h2><p class="hint">${q.h||''}</p>${body}
-      <div class="nav"><button class="ghost" id="skip">تخطّي</button>${q.multi||q.scale?`<button class="btn" id="next"${ready?'':' disabled'}>التالي</button>`:''}</div></div></div>`;
-    shown=i;
-    requestAnimationFrame(()=>document.querySelector('.bar i').style.width=Math.round(100*(i+(ready?1:0))/Q.length)+'%');
+    const last=i===Q.length-1;
+    root.innerHTML=`<div class="wrap"><div class="top"><button class="back" id="back" aria-label="رجوع">→</button><div class="route">${Q.map((_,j)=>`<i class="${j<i?'d':j===i?'c':''}"></i>`).join('')}</div><div class="count">${AR(i+1)}/${AR(Q.length)}</div></div>
+      <div class="screen${shown!==i?' anim':''}"><div class="chap"><span>${c[1]}</span>${c[0]}</div><h2>${q.t}</h2><p class="hint">${q.h||''}</p>${body}
+      <div class="nav"><button class="ghost" id="skip">تخطّي</button>${q.multi||q.scale?`<button class="btn" id="next"${ready?'':' disabled'}>${last?'إرسال':'التالي'}</button>`:''}</div></div></div>`;
+    const fresh=shown!==i;shown=i;
     root.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
       const v=b.dataset.v;
-      if(!q.multi){A[q.k]=v;draw();setTimeout(()=>{i++;draw()},260);return;}
+      if(!q.multi){A[q.k]=v;draw();setTimeout(()=>{if(Q[i]===q){i++;draw()}},280);return;}
       let s=A[q.k]||[];
       if(s.includes(v))s=s.filter(x=>x!==v);
       else if(q.excl&&v===q.excl)s=[v];
       else{s=s.filter(x=>x!==q.excl);if(q.max&&s.length>=q.max)s=s.slice(1);s=s.concat(v);}
       A[q.k]=s;draw();
     });
-    root.querySelectorAll('.face').forEach(b=>b.onclick=()=>{A[b.dataset.s]=+b.dataset.v;draw();
-      if(q.rows.every(([k])=>A[k])){setTimeout(()=>{if(Q[i]===q){i++;draw()}},450)}});
+    root.querySelectorAll('.face').forEach(b=>b.onclick=()=>{A[b.dataset.s]=+b.dataset.v;draw()});
     const nx=document.getElementById('next');if(nx)nx.onclick=()=>{i++;draw()};
     document.getElementById('skip').onclick=()=>{if(q.scale)q.rows.forEach(([k])=>delete A[k]);else delete A[q.k];i++;draw()};
-    window.scrollTo(0,0);
+    document.getElementById('back').onclick=()=>{i--;draw()};
+    if(fresh)window.scrollTo(0,0);
   };
   const intro=()=>{
+    shown=-1;
     root.innerHTML=`<div class="wrap"><div class="screen anim">
-      <div><span class="pill">حملة ١٦ يوماً لمناهضة العنف ضد المرأة</span></div>
+      <div class="hero">${HERO}</div>
+      <div style="margin-top:14px"><span class="pill">حملة ١٦ يوماً لمناهضة العنف ضد المرأة</span></div>
       <h1>بتحسّي بالأمان<br>بالمواصلات بعمّان؟</h1>
-      <p class="lead">بدنا نسمع منكِ. ${AR(Q.length)} أسئلة سريعة، وإجاباتك بتظهر فوراً على الشاشة مع باقي المشاركات.</p>
+      <p class="lead">صوتك بيساعدنا نعرف شو لازم يتغيّر. ${AR(Q.length)} سؤال سريع، كلها بكبسة.</p>
       <div class="facts"><span>⏱️ أقل من ٣ دقائق</span><span>🔒 بدون اسم</span><span>⏭️ فيكِ تتخطّي أي سؤال</span></div>
       <div class="card">ما رح نسألك عن تفاصيل أي موقف صار معك. بنسأل بس عن شعورك وعن اللي ممكن يتحسّن.</div>
-      <div class="nav"><button class="btn green" id="go">يلا نبلّش</button></div>
+      <div class="nav"><button class="btn plum" id="go">يلا نبلّش</button></div>
       <p class="foot">مبادرة تنقّل بثقة بالتعاون مع رؤية عمّان للنقل · بيانات مدن لاب<br>النتائج بتنعرض كأرقام مجمّعة فقط</p></div></div>`;
     document.getElementById('go').onclick=()=>{i=0;draw()};
+    window.scrollTo(0,0);
   };
   const done=()=>{
+    shown=Q.length;
     const rec={survey:SURVEY,v:1,id:LS.get('safe_id')||Math.random().toString(36).slice(2,10)+Date.now().toString(36),source:SRC,lang:'ar'};
     Q.forEach(q=>{if(q.scale)q.rows.forEach(([k])=>{if(A[k])rec[k]=A[k]});else if(A[q.k]!==undefined)rec[q.k]=q.multi?A[q.k].join(','):A[q.k];});
     if(A.avoid&&A.avoid.length)rec.avoided=A.avoid.includes('no')?'no':'yes';
     LS.set('safe_id',rec.id);
     queue(rec);
+    const picks=(A.fix||[]).map(v=>LABEL['fix:'+v]);
+    const wa='https://wa.me/?text='+encodeURIComponent('استبيان قصير عن أمان النساء بالمواصلات بعمّان، أقل من ٣ دقائق وبدون اسم 👇\nhttps://mudunlab.org/safe/?s=wa');
     root.innerHTML=`<div class="wrap"><div class="screen anim">
-      <div class="big">💚</div><h1 style="text-align:center">شكراً إلك!</h1>
-      <p class="lead" style="text-align:center">إجاباتك انضافت هلّق.<br>اطّلعي على الشاشة وشوفي شو قالت باقي المشاركات.</p>
-      <div class="card">بحالة طوارئ: اتصلي على <b class="num">911</b><br>بنكمّل نشتغل على النتائج ونشاركها على <b>mudunlab.org</b></div>
-      <div class="nav"><button class="ghost" id="again" style="margin:auto">رجوع للبداية</button></div></div></div>`;
+      <div class="big">💜</div><h1 style="text-align:center;margin-top:6px">صوتك وصل، شكراً!</h1>
+      <p class="lead" style="text-align:center">إجاباتك انحفظت بدون اسم، ورح تنضاف لأصوات باقي المشاركات.</p>
+      ${picks.length?`<div class="voice"><b>اللي طلبتيه ليتحسّن الباص:</b>${picks.map(p=>`<span>${p}</span>`).join('')}</div>`:''}
+      <div class="card">🆘 بحالة طوارئ اتصلي على <b class="num">911</b><br>📊 النتائج رح ننشرها كأرقام مجمّعة على <b>mudunlab.org</b></div>
+      <div class="nav" style="flex-direction:column;align-items:stretch"><a class="btn wa" href="${wa}" target="_blank" rel="noopener">شاركي الاستبيان مع صاحباتك</a><button class="ghost" id="again" style="margin:auto">مشاركة جديدة</button></div></div></div>`;
+    LS.set('safe_id',null);
     document.getElementById('again').onclick=()=>{for(const k in A)delete A[k];i=-1;draw()};
+    window.scrollTo(0,0);
   };
   draw();flush();
 }
