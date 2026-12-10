@@ -92,6 +92,9 @@ module.exports = function (eleventyConfig) {
   // /app: standalone "ركبت معنا؟" app survey. Copied as-is.
   eleventyConfig.addPassthroughCopy({ "src/app": "app" });
   eleventyConfig.ignores.add("src/app/**");
+  // /safe: women's transport-safety live survey (16 Days workshop, Dec 2026).
+  eleventyConfig.addPassthroughCopy({ "src/safe": "safe" });
+  eleventyConfig.ignores.add("src/safe/**");
 
   // Research collection — newest first
   eleventyConfig.addCollection("research", function (collectionApi) {
