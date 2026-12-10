@@ -55,6 +55,7 @@ h2{font-size:22px;line-height:1.5;margin:12px 0 2px}
 .opt.on .box{background:var(--plum);border-color:var(--plum)}
 .opt.on .box::after{content:"✓"}
 .opt.dim{opacity:.45}
+.opts.compact{gap:7px}.opts.compact .opt{padding:6px 10px;font-size:16px;border-radius:14px}.opts.compact .ico{width:34px;height:34px;font-size:18px;border-radius:10px}
 .sky{position:relative;overflow:hidden;border-radius:20px;padding:16px 14px 14px;margin-bottom:12px}
 .sky b{display:block;font-size:18px;margin-bottom:12px;position:relative}
 .sky.day{background:linear-gradient(165deg,#fff1c9,#ffd591 65%,#f8b76d)}
@@ -146,7 +147,7 @@ const Q=[
  {k:'worry',multi:true,max:2,t:'شو أكثر إشي بيقلقك بالمواصلات؟',h:'اختاري لحد اثنين',o:[['photo','حدا يصوّرني','📸'],['stare','نظرات أو تعليقات','👀'],['touch','لمس أو احتكاك','✋'],['follow','حدا يلحقني','👣'],['theft','سرقة الموبايل أو الشنطة','👜'],['data','حدا يعرف موقعي أو بياناتي','📍']]},
  {k:'report',t:'لو صار معك إشي، لمين بتحكي أول؟',h:'اختاري واحد',o:[['driver','السائق','🧑‍✈️'],['police','الشرطة (٩١١)','🚓'],['app','شكوى لرؤية عمّان','📱'],['family','أهلي أو صحباتي','👨‍👩‍👧'],['social','بنشر عالسوشال ميديا','📣'],['nobody','ما بحكي لحدا','🤐']]},
  {k:'barrier',multi:true,max:2,excl:'none',t:'شو ممكن يمنعك تبلّغي؟',h:'اختاري لحد اثنين',o:[['where','ما بعرف وين أبلّغ','❓'],['useless','ما رح يصير إشي','🤷‍♀️'],['shame','الخوف من الكلام أو السمعة','🗣️'],['proof','ما معي دليل','📄'],['time','بياخد وقت وجهد','⏳'],['none','ولا إشي، ببلّغ','💪']]},
- {k:'fix',multi:true,max:2,t:'أي تغييرين بيخلّوكِ تركبي الباص أكثر؟',h:'اختاري اثنين',o:[['eta','أعرف متى بيوصل الباص بالضبط','⏱️'],['light','إضاءة أحسن بالمواقف','💡'],['sos','زر طوارئ بالتطبيق','🆘'],['share','مشاركة رحلتي مع أهلي','📍'],['cctv','كاميرات بالباص','🎥'],['staff','موظفات بالباصات والمحطات','👩‍✈️'],['seats','مقاعد مخصّصة للنساء','💺'],['complain','شكوى سهلة وسريعة','📝']]},
+ {k:'fix',multi:true,max:3,compact:true,t:'شو بيخلّيكِ تركبي الباص أكثر؟',h:'اختاري لحد ثلاثة',o:[['eta','أعرف متى بيوصل الباص بالضبط','⏱️'],['crowd','أعرف قدّيش الباص زحمة قبل ما أركب','👥'],['evening','باصات أكثر بعد المغرب','🌙'],['peak','باصات أقل زحمة بوقت الذروة','🚌'],['light','إضاءة أحسن بالمواقف','💡'],['women','قسم أو مقاعد مخصّصة للنساء','💺'],['staff','موظفات بالباصات والمحطات','👩‍✈️'],['share','مشاركة رحلتي مع أهلي','📍'],['complain','شكوى سهلة وسريعة من التطبيق','📝'],['followup','أعرف شو صار بشكوتي','📬'],['number','رقم واضح للتبليغ مكتوب جوّا الباص','☎️']]},
  {k:'app',t:'بتستخدمي تطبيق <bdi dir="ltr" style="white-space:nowrap">Vision City Bus</bdi>؟',h:'تطبيق رؤية عمّان للنقل',o:[['yes','آه، دايماً','📲'],['some','أحياناً','👌'],['no','لا','✖️'],['unknown','ما بعرفه','❔']]},
  {k:'knowcomp',t:'بتعرفي إنه فيكِ تقدّمي شكوى أو ملاحظة لرؤية عمّان؟',h:'آخر سؤال',o:[['yes','آه، بعرف','👍'],['no','لا، أول مرة بعرف','💡']]}
 ];
@@ -177,7 +178,7 @@ function survey(){
     }else{
       const sel=q.multi?(A[q.k]||[]):[A[q.k]];
       const full=q.max&&sel.length>=q.max;
-      body=`<div class="opts">${q.o.map(([v,l,e])=>{const on=sel.includes(v);return `<button class="opt${q.multi?'':' round'}${on?' on':''}${full&&!on?' dim':''}" data-v="${v}"><span class="ico">${e||''}</span><span class="lab">${l}</span><span class="box"></span></button>`}).join('')}</div>`;
+      body=`<div class="opts${q.compact?' compact':''}">${q.o.map(([v,l,e])=>{const on=sel.includes(v);return `<button class="opt${q.multi?'':' round'}${on?' on':''}${full&&!on?' dim':''}" data-v="${v}"><span class="ico">${e||''}</span><span class="lab">${l}</span><span class="box"></span></button>`}).join('')}</div>`;
     }
     const ready=q.scale?q.rows.every(([k])=>A[k]):q.multi?(A[q.k]||[]).length>0:!!A[q.k];
     const last=i===Q.length-1;
@@ -191,7 +192,7 @@ function survey(){
       let s=A[q.k]||[];
       if(s.includes(v))s=s.filter(x=>x!==v);
       else if(q.excl&&v===q.excl)s=[v];
-      else{s=s.filter(x=>x!==q.excl);if(q.max&&s.length>=q.max)s=s.slice(1);s=s.concat(v);}
+      else{s=s.filter(x=>x!==q.excl);if(q.max&&s.length>=q.max)return;s=s.concat(v);}
       A[q.k]=s;draw();
     });
     root.querySelectorAll('.face').forEach(b=>b.onclick=()=>{A[b.dataset.s]=+b.dataset.v;draw()});
@@ -226,7 +227,7 @@ function survey(){
     root.innerHTML=`<div class="wrap"><div class="screen anim">
       <div class="big">💜</div><h1 style="text-align:center;margin-top:6px">صوتك وصل، شكراً!</h1>
       <p class="lead" style="text-align:center">إجاباتك انحفظت بدون اسم، ورح تنضاف لأصوات باقي المشاركات.</p>
-      ${picks.length?`<div class="voice"><b>اللي طلبتيه ليتحسّن الباص:</b>${picks.map(p=>`<span>${p}</span>`).join('')}</div>`:''}
+      ${picks.length?`<div class="voice"><b>اللي اخترتيه ليتحسّن الباص:</b>${picks.map(p=>`<span>${p}</span>`).join('')}</div>`:''}
       <div class="card">🆘 بحالة طوارئ اتصلي على <b class="num">911</b><br>📊 النتائج رح ننشرها كأرقام مجمّعة على <b>mudunlab.org</b></div>
       <div class="nav" style="flex-direction:column;align-items:stretch"><a class="btn wa" href="${wa}" target="_blank" rel="noopener">شاركي الاستبيان مع صاحباتك</a><button class="ghost" id="again" style="margin:auto">مشاركة جديدة</button></div></div></div>`;
     LS.set('safe_id',null);
