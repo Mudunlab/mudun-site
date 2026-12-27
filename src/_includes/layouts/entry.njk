@@ -15,8 +15,8 @@ layout: base.njk
       {% if status == "preparation" %}<span class="tag soft" data-en="In preparation" data-ar="قيد الإعداد"></span>{% endif %}
     </div>
 
-    <h2 style="font-size:clamp(1.8rem,3.6vw,2.7rem)" data-en="{{ title_en }}" data-ar="{{ title_ar }}"></h2>
-    <p class="lede" style="margin-top:1rem" data-en="{{ why_en }}" data-ar="{{ why_ar }}"></p>
+    <h2 style="font-size:clamp(1.8rem,3.6vw,2.7rem)"{% if ar_ready == false %} dir="auto"{% endif %} data-en="{{ title_en }}" data-ar="{{ title_ar }}"></h2>
+    <p class="lede" style="margin-top:1rem"{% if ar_ready == false %} dir="auto"{% endif %} data-en="{{ why_en }}" data-ar="{{ why_ar }}"></p>
 
     {% if date_created %}
       {% set bylineEn = (author_en or 'Mudun') + ' · Produced ' + (date_created | formatDate('en')) + ' · Published on Mudun Lab ' + (date | formatDate('en')) %}

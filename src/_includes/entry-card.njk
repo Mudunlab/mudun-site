@@ -1,5 +1,5 @@
 {% macro card(entry, type, cats) %}
-        <article class="entry" data-cat="{{ entry.data.category }}">
+        <article class="entry" data-cat="{{ entry.data.category }}"{% if entry.data.ar_ready == false %} data-only="en"{% endif %}>
           {% if entry.data.cover %}
           <img class="entry-cover" src="{{ entry.data.cover }}" alt="" loading="lazy">
           {% endif %}
