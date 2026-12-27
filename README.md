@@ -30,7 +30,7 @@ signed by a team, leave "Authors" empty and use the two "Team name" boxes.
 other language see a short note and the text that exists. A title and a one-line
 summary are still needed in both languages.
 
-**Photo sources:** type the source in the photo's "Title" box, or in "Cover photo
+**Photo sources:** type the source in the photo's "Caption" box, or in "Cover photo
 source" for the cover. It shows as a small line under the photo.
 
 ---

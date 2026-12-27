@@ -79,12 +79,12 @@ collections:
         name: "brief_en"
         widget: "markdown"
         required: false
-        hint: "Write normally. To add a photo between paragraphs, just paste or drag it in at that point in the text. To show a source line under a photo, type it in the photo’s Title box."
+        hint: "Write normally. To add a photo between paragraphs, just paste or drag it in at that point in the text. To show a source line under a photo, type it in the photo’s Caption box."
       - label: "Brief — why it matters (Arabic)"
         name: "brief_ar"
         widget: "markdown"
         required: false
-        hint: "نفس النص بالعربية. يمكنك لصق أو سحب الصور مباشرة بين الفقرات."
+        hint: "نفس النص بالعربية. يمكنك لصق أو سحب الصور مباشرة بين الفقرات. ولإظهار مصدر الصورة تحتها، اكتبه في خانة Caption."
       - { label: "What this study examines (English)", name: "examines_en", widget: "list", required: false, hint: "Add one point per line." }
       - { label: "What this study examines (Arabic)", name: "examines_ar", widget: "list", required: false }
       - { label: "Cover image", name: "cover", widget: "image", required: false, hint: "Optional. A real photo works best." }
@@ -171,12 +171,12 @@ collections:
         name: "brief_en"
         widget: "markdown"
         required: false
-        hint: "Write normally. To add a photo between paragraphs, just paste or drag it in at that point in the text. To show a source line under a photo, type it in the photo’s Title box."
+        hint: "Write normally. To add a photo between paragraphs, just paste or drag it in at that point in the text. To show a source line under a photo, type it in the photo’s Caption box."
       - label: "The piece (Arabic)"
         name: "brief_ar"
         widget: "markdown"
         required: false
-        hint: "نفس النص بالعربية. يمكنك لصق أو سحب الصور مباشرة بين الفقرات."
+        hint: "نفس النص بالعربية. يمكنك لصق أو سحب الصور مباشرة بين الفقرات. ولإظهار مصدر الصورة تحتها، اكتبه في خانة Caption."
       - { label: "Cover image", name: "cover", widget: "image", required: false }
       - { label: "Cover photo source", name: "cover_credit", widget: "string", required: false, hint: "Optional. Shown in small text under the cover, for example ‘Photo: Ahmad Alkhawaldeh’." }
       - label: "Tags"

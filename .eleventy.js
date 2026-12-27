@@ -2,12 +2,57 @@ const cheerio = require("cheerio");
 const MarkdownIt = require("markdown-it");
 const md = new MarkdownIt({ html: false, linkify: true });
 
+const escapeHtml = md.utils.escapeHtml;
+
+// Renders an article's text. The editor saves a photo that has something in its
+// "Caption" box as one line of HTML:
+//   <figure><img src="…" alt="…"><figcaption>…</figcaption></figure>
+// Raw HTML is switched off in articles, so those photos are picked out first and
+// put back as real photos, with their caption, once the rest has been rendered.
+function renderArticle(markdown) {
+  const photos = [];
+  const source = markdown.replace(/<figure>((?:(?!<\/?figure>)[\s\S])*)<\/figure>/g, (whole, inner) => {
+    const $ = cheerio.load(inner, null, false);
+    const img = $("img").first();
+    const src = img.attr("src") || "";
+    const link = img.parent("a").attr("href") || "";
+    if (!src || !md.validateLink(src)) return "";
+    photos.push({
+      html: `<img src="${escapeHtml(src)}" alt="${escapeHtml(img.attr("alt") || "")}" data-photo="${photos.length}">`,
+      link: link && md.validateLink(link) ? link : "",
+      caption: cleanCaption($("figcaption").contents().toArray()),
+    });
+    return `\n\nMUDUNPHOTO${photos.length - 1}END\n\n`;
+  });
+  const html = md.render(source).replace(/MUDUNPHOTO(\d+)END/g, (mark, i) => {
+    const photo = photos[i];
+    if (!photo) return mark;
+    return photo.link ? `<a href="${escapeHtml(photo.link)}">${photo.html}</a>` : photo.html;
+  });
+  return groupConsecutiveImages(html, photos);
+}
+
+// A caption can hold bold, italic and links. Everything else becomes plain text.
+function cleanCaption(nodes, insideLink) {
+  return nodes
+    .map((n) => {
+      if (n.type === "text") return insideLink ? escapeHtml(n.data) : md.renderInline(n.data);
+      if (n.type !== "tag") return "";
+      const inner = cleanCaption(n.children, insideLink || n.name === "a");
+      if (["strong", "b", "em", "i"].includes(n.name)) return `<${n.name}>${inner}</${n.name}>`;
+      const link = n.name === "a" ? cleanLink(n.attribs.href) : "";
+      return link ? `<a href="${escapeHtml(link)}" target="_blank" rel="noopener">${inner}</a>` : inner;
+    })
+    .join("")
+    .trim();
+}
+
 // After rendering markdown to HTML, find runs of two or more consecutive
 // "lone image" paragraphs (exactly what a writer gets when they paste several
 // photos in a row) and turn each run into a swipeable gallery — reusing the
 // same slide-viewer used for presentations. A single photo stays as it is, with
-// its source line underneath if one was typed.
-function groupConsecutiveImages(html) {
+// its source line underneath if one was typed (in its "Caption" or "Title" box).
+function groupConsecutiveImages(html, photos) {
   const $ = cheerio.load(`<div id="_root">${html}</div>`);
   const root = $("#_root");
 
@@ -20,6 +65,15 @@ function groupConsecutiveImages(html) {
       $el.clone().children().remove().end().text().trim() === ""
     );
   }
+
+  function takeSource(img) {
+    const photo = photos[img.attr("data-photo")];
+    const source = photo ? photo.caption : md.renderInline((img.attr("title") || "").trim());
+    img.removeAttr("data-photo").removeAttr("title");
+    return source;
+  }
+
+  const sourceLine = (tag, html) => `<${tag} class="photo-source"><bdi>${html}</bdi></${tag}>`;
 
   const children = root.children().toArray();
   let i = 0;
@@ -35,13 +89,9 @@ function groupConsecutiveImages(html) {
       run.push(children[j]);
       j++;
     }
-    // Whatever was typed in a photo's "Title" box is its source line.
-    const sources = [...new Set(run.map((node) => ($(node).children("img").attr("title") || "").trim()).filter(Boolean))];
-    run.forEach((node) => $(node).children("img").removeAttr("title"));
-    const sourceLine = (tag) => $(`<${tag} class="photo-source"></${tag}>`).append($("<bdi></bdi>").text(sources.join(" · ")));
+    const sources = [...new Set(run.map((node) => takeSource($(node).children("img"))).filter(Boolean))];
     if (run.length === 1 && sources.length) {
-      const figure = $("<figure></figure>").append($(run[0]).children("img"), sourceLine("figcaption"));
-      $(run[0]).replaceWith(figure);
+      $(run[0]).replaceWith(`<figure>${$.html($(run[0]).children("img"))}${sourceLine("figcaption", sources[0])}</figure>`);
     }
     if (run.length >= 2) {
       const galleryId = "gallery-" + Math.random().toString(36).slice(2, 9);
@@ -52,11 +102,21 @@ function groupConsecutiveImages(html) {
       const countLabelAr = `${run.length} صور. مرّر أو استخدم الأسهم.`;
       const galleryHtml = `<p class="photo-count" data-en="${countLabelEn}" data-ar="${countLabelAr}"></p><div class="slide-viewer" id="${galleryId}">${imgsHtml}</div><div class="slide-nav"><button type="button" aria-label="Previous photo" onclick="document.getElementById('${galleryId}').scrollBy({left:-320,behavior:'smooth'})">‹</button><button type="button" aria-label="Next photo" onclick="document.getElementById('${galleryId}').scrollBy({left:320,behavior:'smooth'})">›</button></div>`;
       $(run[0]).before(galleryHtml);
-      if (sources.length) $(run[0]).before(sourceLine("p"));
+      if (sources.length) $(run[0]).before(sourceLine("p", sources.join(" · ")));
       run.forEach((node) => $(node).remove());
     }
     i = j; // move past this whole run (grouped or not) and continue scanning
   }
+
+  // photos with a caption that sit anywhere else: inside a link, a list, a line of text
+  $("img[data-photo]").each(function () {
+    const img = $(this);
+    const source = takeSource(img);
+    const block = img.closest("p");
+    if (!source) return;
+    if (block.length) block.after(sourceLine("p", source));
+    else img.after(sourceLine("p", source));
+  });
   return root.html();
 }
 
@@ -161,7 +221,7 @@ module.exports = function (eleventyConfig) {
   // Renders the rich-text/markdown magazine content (headings, bold, inline
   // images pasted or dropped into the CMS editor) as real HTML on the page.
   eleventyConfig.addFilter("markdownify", function (str) {
-    return groupConsecutiveImages(md.render(str || ""));
+    return renderArticle(str || "");
   });
 
   // Some slide list items are saved as plain strings, others as {slide: "..."}
