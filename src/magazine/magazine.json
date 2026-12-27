@@ -4,7 +4,7 @@
   "type": "magazine",
   "permalink": "/magazine/{{ page.fileSlug }}/",
   "eleventyComputed": {
-    "title": "{{ title_en }} — Magazine · Mudun",
+    "title": "{{ title_en }} · Magazine · Mudun Lab",
     "description": "{{ why_en }}",
     "og_type": "article"
   }

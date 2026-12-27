@@ -19,7 +19,7 @@ layout: base.njk
     <p class="lede" style="margin-top:1rem" data-en="{{ why_en }}" data-ar="{{ why_ar }}"></p>
 
     {% if date_created %}
-      {% set bylineEn = (author_en or 'Mudun') + ' · Produced ' + (date_created | formatDate('en')) + ' · Published on Mudun ' + (date | formatDate('en')) %}
+      {% set bylineEn = (author_en or 'Mudun') + ' · Produced ' + (date_created | formatDate('en')) + ' · Published on Mudun Lab ' + (date | formatDate('en')) %}
       {% set bylineAr = (author_ar or 'مدن') + ' · أُنتج في ' + (date_created | formatDate('ar')) + ' · نُشر على مدن في ' + (date | formatDate('ar')) %}
     {% else %}
       {% set bylineEn = (author_en or 'Mudun') + ' · ' + (date | formatDate('en')) %}
