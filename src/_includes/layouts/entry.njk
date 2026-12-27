@@ -79,12 +79,12 @@ layout: base.njk
         {% if examines_ar and examines_ar.length %}
         <ul style="margin:0 0 18px;padding-inline-start:1.1em;color:var(--asphalt-soft)">
           {% for i in range(0, examines_en.length) %}
-            <li style="margin-bottom:6px" data-en="{{ examines_en[i] }}" data-ar="{{ examines_ar[i] or examines_en[i] }}"></li>
+            <li style="margin-bottom:6px" data-en="{{ examines_en[i] | listText }}" data-ar="{{ (examines_ar[i] or examines_en[i]) | listText }}"></li>
           {% endfor %}
         </ul>
         {% else %}
         <ul dir="ltr" lang="en" style="margin:0 0 18px;padding-inline-start:1.1em;color:var(--asphalt-soft);text-align:left;font-family:'IBM Plex Sans',system-ui,sans-serif">
-          {% for item in examines_en %}<li style="margin-bottom:6px">{{ item }}</li>{% endfor %}
+          {% for item in examines_en %}<li style="margin-bottom:6px">{{ item | listText }}</li>{% endfor %}
         </ul>
         {% endif %}
       {% endif %}

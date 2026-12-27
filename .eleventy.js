@@ -66,10 +66,23 @@ module.exports = function (eleventyConfig) {
     return "";
   });
 
-  // Formats a date correctly for either language, e.g. "July 11, 2026" or "١١ يوليو ٢٠٢٦"
+  // A list item saved without quotes and containing ": " is read by YAML as a
+  // small object ({ "Dwell time": "how long…" }) instead of text. Turn any such
+  // item back into the sentence it was meant to be, so it can never print as
+  // "[object Object]".
+  eleventyConfig.addFilter("listText", function (item) {
+    if (item && typeof item === "object") {
+      return Object.keys(item)
+        .map((k) => (item[k] === null || item[k] === undefined || item[k] === "" ? k : k + ": " + item[k]))
+        .join("; ");
+    }
+    return item;
+  });
+
+  // Formats a date correctly for either language, e.g. "July 11, 2026" or "١١ تموز ٢٠٢٦" (Jordan's month names)
   eleventyConfig.addFilter("formatDate", function (date, lang) {
     if (!date) return "";
-    const locale = lang === "ar" ? "ar" : "en";
+    const locale = lang === "ar" ? "ar-JO" : "en";
     return new Intl.DateTimeFormat(locale, {
       year: "numeric",
       month: "long",

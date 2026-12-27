@@ -34,11 +34,11 @@ brief_en: |-
   > _The full study, with stop-by-stop data, the methodology and the reasoning behind each recommendation, is below._
 brief_ar: ''
 examines_en:
-  - Schedule adherence: whether buses arrive on time, in both directions, across the full service day
-  - Headway reliability: whether buses stay evenly spaced, not just how frequent they are on average
-  - Passenger waiting time: what that spacing (ir)regularity actually means for someone standing at a stop
-  - Dwell time: how long buses sit at each stop, and which stops cause the most delay
-  - Operating speed and crowding: how fast buses actually move, and how full they get, once real traffic is accounted for
+  - "Schedule adherence: whether buses arrive on time, in both directions, across the full service day"
+  - "Headway reliability: whether buses stay evenly spaced, not just how frequent they are on average"
+  - "Passenger waiting time: what that spacing (ir)regularity actually means for someone standing at a stop"
+  - "Dwell time: how long buses sit at each stop, and which stops cause the most delay"
+  - "Operating speed and crowding: how fast buses actually move, and how full they get, once real traffic is accounted for"
   - A combined performance grade for the corridor, and why that single grade can mislead on its own
 examines_ar: []
 cover: /uploads/route99-cover-photo.jpg
