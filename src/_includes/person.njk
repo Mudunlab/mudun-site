@@ -1,0 +1,9 @@
+{#- One author's name. With a link, the name opens the page that shows who they are,
+    and the LinkedIn mark appears beside it when that page is on LinkedIn. -#}
+{% macro person(p) -%}
+{%- if p.link -%}
+<a class="person" href="{{ p.link }}" target="_blank" rel="author noopener" title="{{ p.host }}"><span dir="auto" data-en="{{ p.en }}" data-ar="{{ p.ar }}"></span>{% if p.linkedin %}<svg viewBox="0 0 24 24" role="img" aria-label="LinkedIn"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5M3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.83-2.05 3.76-2.05C21.4 8.65 22 11 22 14.1V21h-4v-6c0-1.43-.03-3.27-2-3.27-2 0-2.3 1.56-2.3 3.17V21h-4z"/></svg>{% endif %}</a>
+{%- else -%}
+<span dir="auto" data-en="{{ p.en }}" data-ar="{{ p.ar }}"></span>
+{%- endif -%}
+{%- endmacro %}

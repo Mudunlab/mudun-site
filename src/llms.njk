@@ -1,0 +1,23 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+# Mudun Lab (مدن لاب)
+
+> {{ site.default_description | safe }}
+
+## Pages
+{% for path in ["/about/", "/research/", "/magazine/", "/field/", "/field/uj-mobility/", "/publish/", "/join/", "/contact/"] %}
+{%- for entry in collections.all %}{% if entry.url == path %}
+- [{{ entry.data.title | safe }}]({{ site.url }}{{ entry.url }}): {{ entry.data.description | safe }}
+{%- endif %}{% endfor %}
+{%- endfor %}
+{% for section in [{ name: "Research", items: collections.research }, { name: "Magazine", items: collections.magazine }] %}
+## {{ section.name }}
+{% for entry in section.items %}{% if entry.data.status != "preparation" %}
+- [{{ entry.data.title_en | safe }}]({{ site.url }}{{ entry.url }}): {{ entry.data.why_en | safe }} By {% for p in entry.data.authors | authorList(entry.data.author_en, entry.data.author_ar) %}{% if not loop.first %}, {% endif %}{{ p.en | safe }}{% if p.link %} ({{ p.link | safe }}){% endif %}{% endfor %}. Published {{ entry.data.date | formatDate("en") }}.
+{%- endif %}{% endfor %}
+{% endfor %}
+## Citing
+
+Name the authors listed on the piece, with Mudun Lab as the publisher, and link to the piece itself.

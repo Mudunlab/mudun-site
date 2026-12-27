@@ -6,8 +6,10 @@ status: published
 featured: true
 date: 2026-06-10
 date_created: ''
-author_en: Ahmad A Alkhawaldeh
-author_ar: أحمد عبدالله الخوالدة
+authors:
+  - name_en: Ahmad A Alkhawaldeh
+    name_ar: أحمد عبدالله الخوالدة
+    linkedin: https://www.linkedin.com/in/ahmad-alkhawaldeh-357973180/
 why_en: A firsthand account of how one Amman street gets diagnosed and redesigned through a real tactical urbanism proposal.
 why_ar: روايةٌ مباشرة عن كيفية تشخيص شارعٍ في عمّان وإعادة تصميمه من خلال مقترح حقيقي للتخطيط الحضري التكتيكي.
 brief_en: |-

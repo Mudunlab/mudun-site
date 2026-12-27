@@ -6,8 +6,10 @@ status: published
 featured: true
 date: 2026-07-02
 date_created: 2025-12-15
-author_en: Ahmad A Alkhawaldeh
-author_ar: أحمد عبدالله الخوالدة
+authors:
+  - name_en: Ahmad A Alkhawaldeh
+    name_ar: أحمد عبدالله الخوالدة
+    linkedin: https://www.linkedin.com/in/ahmad-alkhawaldeh-357973180/
 why_en: A week of real operational data on Route 99 shows strong bus frequency undermined by irregular spacing, and pinpoints exactly where and why.
 why_ar: أسبوع من بيانات التشغيل الفعلية للخط 99 يكشف أن تكرار الحافلات جيد، لكن عدم انتظام تباعدها يقوّضه، ويحدد بدقة أين ولماذا.
 brief_en: |-

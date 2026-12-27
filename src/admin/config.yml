@@ -1,9 +1,9 @@
 # ============================================================================
-#  Mudun — Content admin configuration (Sveltia CMS)
+#  Mudun Lab: content admin configuration (Sveltia CMS)
 #  This file controls what you see and edit at  mudunlab.org/admin
 # ============================================================================
 
-app_title: "Mudun — Admin"
+app_title: "Mudun Lab admin"
 logo:
   src: "/uploads/site/icon-192.png"
   show_in_header: true
@@ -17,9 +17,6 @@ backend:
 # Where uploaded PDFs and images are stored in the repo, and their URL on the site
 media_folder: "src/uploads"
 public_folder: "/uploads"
-
-# Friendlier date display
-locale: "en"
 
 collections:
   # --------------------------------------------------------------------------
@@ -54,17 +51,35 @@ collections:
           - { label: "Published", value: "published" }
           - { label: "In preparation", value: "preparation" }
       - { label: "Featured", name: "featured", widget: "boolean", default: false, hint: "Adds a ‘Featured’ tag." }
-      - { label: "Date published on Mudun", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: "Date published on Mudun Lab", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
       - { label: "Date originally produced (optional)", name: "date_created", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, required: false, hint: "Only fill this in if the work was actually made earlier — e.g. publishing an older 2023 study now. Leave blank if it was produced and published around the same time." }
-      - { label: "Author (English)", name: "author_en", widget: "string", required: false, hint: "Leave blank to credit Mudun instead of a named author." }
-      - { label: "Author (Arabic)", name: "author_ar", widget: "string", required: false }
+      - label: "Authors"
+        label_singular: "Author"
+        name: "authors"
+        widget: "list"
+        required: false
+        summary: "{{fields.name_en}}"
+        hint: "One box per person, in the order they should appear. The name under the title opens their LinkedIn page, and Google and AI tools read it as the author."
+        fields:
+          - { label: "Name (English)", name: "name_en", widget: "string", hint: "Spell it the way their LinkedIn does." }
+          - { label: "Name (Arabic)", name: "name_ar", widget: "string", required: false }
+          - label: "LinkedIn link"
+            name: "linkedin"
+            widget: "string"
+            required: false
+            pattern: ['^\s*(https?://)?([^\s/.]+\.)+[^\s/.]{2,}(/\S*)?\s*$', "Paste the full link, like linkedin.com/in/their-name"]
+            hint: "Open it first and check it is really them. If they have no LinkedIn, use another page that shows who they are, such as their university page. Without a link, the name shows as plain text."
+          - { label: "One line about them (English)", name: "about_en", widget: "string", required: false, hint: "Optional. Their role and where they work or study. Adds an ‘About the author’ block at the end of the piece." }
+          - { label: "One line about them (Arabic)", name: "about_ar", widget: "string", required: false }
+      - { label: "Team name, instead of people (English)", name: "author_en", widget: "string", required: false, hint: "Only for work signed by a team, like ‘Mudun Lab with Mobility with Confidence’. Ignored if you add authors above. If both are empty, the piece is credited to Mudun Lab." }
+      - { label: "Team name, instead of people (Arabic)", name: "author_ar", widget: "string", required: false }
       - { label: "One-line summary (English)", name: "why_en", widget: "string", hint: "The teaser shown on the card." }
       - { label: "One-line summary (Arabic)", name: "why_ar", widget: "string" }
       - label: "Brief — why it matters (English)"
         name: "brief_en"
         widget: "markdown"
         required: false
-        hint: "Write normally. To add a photo between paragraphs, just paste or drag it in at that point in the text."
+        hint: "Write normally. To add a photo between paragraphs, just paste or drag it in at that point in the text. To show a source line under a photo, type it in the photo’s Title box."
       - label: "Brief — why it matters (Arabic)"
         name: "brief_ar"
         widget: "markdown"
@@ -72,17 +87,9 @@ collections:
         hint: "نفس النص بالعربية. يمكنك لصق أو سحب الصور مباشرة بين الفقرات."
       - { label: "What this study examines (English)", name: "examines_en", widget: "list", required: false, hint: "Add one point per line." }
       - { label: "What this study examines (Arabic)", name: "examines_ar", widget: "list", required: false }
-      - { label: "Cover image", name: "cover", widget: "image", required: false, hint: "Optional. Replaces the placeholder figure." }
+      - { label: "Cover image", name: "cover", widget: "image", required: false, hint: "Optional. A real photo works best." }
+      - { label: "Cover photo source", name: "cover_credit", widget: "string", required: false, hint: "Optional. Shown in small text under the cover, for example ‘Photo: Ahmad Alkhawaldeh’." }
       - { label: "Full study (PDF)", name: "pdf", widget: "file", required: false, hint: "The complete study — Layer 2. Upload it exactly as received; nothing about it is edited." }
-      - label: "What language is the PDF written in?"
-        name: "pdf_lang"
-        widget: "select"
-        default: "en"
-        required: false
-        hint: "Used to display the extracted full text correctly (English or Arabic)."
-        options:
-          - { label: "English", value: "en" }
-          - { label: "Arabic", value: "ar" }
       - label: "Presentation slides (English)"
         name: "slides_en"
         widget: "list"
@@ -95,6 +102,16 @@ collections:
         required: false
         hint: "The Arabic version of the same presentation, exported as images."
         field: { label: "Slide", name: "slide", widget: "image" }
+      - label: "References"
+        label_singular: "Reference"
+        name: "references"
+        widget: "list"
+        required: false
+        summary: "{{fields.text}}"
+        hint: "One box per source, in order. They show as a numbered list at the end of the study."
+        fields:
+          - { label: "Source", name: "text", widget: "string", hint: "Author, year, title, publisher." }
+          - { label: "Link", name: "link", widget: "string", required: false }
 
   # --------------------------------------------------------------------------
   #  MAGAZINE  —  the lighter essays, opinion, and photography
@@ -126,23 +143,42 @@ collections:
           - { label: "Published", value: "published" }
           - { label: "In preparation", value: "preparation" }
       - { label: "Featured", name: "featured", widget: "boolean", default: false }
-      - { label: "Date published on Mudun", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: "Date published on Mudun Lab", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
       - { label: "Date originally produced (optional)", name: "date_created", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, required: false, hint: "Only fill this in if the piece was actually made earlier. Leave blank if it was produced and published around the same time." }
-      - { label: "Author (English)", name: "author_en", widget: "string", required: false, hint: "Leave blank to credit Mudun instead of a named author." }
-      - { label: "Author (Arabic)", name: "author_ar", widget: "string", required: false }
+      - label: "Authors"
+        label_singular: "Author"
+        name: "authors"
+        widget: "list"
+        required: false
+        summary: "{{fields.name_en}}"
+        hint: "One box per person, in the order they should appear. The name under the title opens their LinkedIn page, and Google and AI tools read it as the author."
+        fields:
+          - { label: "Name (English)", name: "name_en", widget: "string", hint: "Spell it the way their LinkedIn does." }
+          - { label: "Name (Arabic)", name: "name_ar", widget: "string", required: false }
+          - label: "LinkedIn link"
+            name: "linkedin"
+            widget: "string"
+            required: false
+            pattern: ['^\s*(https?://)?([^\s/.]+\.)+[^\s/.]{2,}(/\S*)?\s*$', "Paste the full link, like linkedin.com/in/their-name"]
+            hint: "Open it first and check it is really them. If they have no LinkedIn, use another page that shows who they are, such as their university page. Without a link, the name shows as plain text."
+          - { label: "One line about them (English)", name: "about_en", widget: "string", required: false, hint: "Optional. Their role and where they work or study. Adds an ‘About the author’ block at the end of the piece." }
+          - { label: "One line about them (Arabic)", name: "about_ar", widget: "string", required: false }
+      - { label: "Team name, instead of people (English)", name: "author_en", widget: "string", required: false, hint: "Only for work signed by a team, like ‘Mudun Lab with Mobility with Confidence’. Ignored if you add authors above. If both are empty, the piece is credited to Mudun Lab." }
+      - { label: "Team name, instead of people (Arabic)", name: "author_ar", widget: "string", required: false }
       - { label: "One-line summary (English)", name: "why_en", widget: "string" }
       - { label: "One-line summary (Arabic)", name: "why_ar", widget: "string" }
       - label: "The piece (English)"
         name: "brief_en"
         widget: "markdown"
         required: false
-        hint: "Write normally. To add a photo between paragraphs, just paste or drag it in at that point in the text."
+        hint: "Write normally. To add a photo between paragraphs, just paste or drag it in at that point in the text. To show a source line under a photo, type it in the photo’s Title box."
       - label: "The piece (Arabic)"
         name: "brief_ar"
         widget: "markdown"
         required: false
         hint: "نفس النص بالعربية. يمكنك لصق أو سحب الصور مباشرة بين الفقرات."
       - { label: "Cover image", name: "cover", widget: "image", required: false }
+      - { label: "Cover photo source", name: "cover_credit", widget: "string", required: false, hint: "Optional. Shown in small text under the cover, for example ‘Photo: Ahmad Alkhawaldeh’." }
       - label: "Tags"
         name: "topics"
         widget: "list"

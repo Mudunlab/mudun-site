@@ -5,7 +5,8 @@ const md = new MarkdownIt({ html: false, linkify: true });
 // After rendering markdown to HTML, find runs of two or more consecutive
 // "lone image" paragraphs (exactly what a writer gets when they paste several
 // photos in a row) and turn each run into a swipeable gallery — reusing the
-// same slide-viewer used for presentations. A single photo is left untouched.
+// same slide-viewer used for presentations. A single photo stays as it is, with
+// its source line underneath if one was typed.
 function groupConsecutiveImages(html) {
   const $ = cheerio.load(`<div id="_root">${html}</div>`);
   const root = $("#_root");
@@ -34,6 +35,14 @@ function groupConsecutiveImages(html) {
       run.push(children[j]);
       j++;
     }
+    // Whatever was typed in a photo's "Title" box is its source line.
+    const sources = [...new Set(run.map((node) => ($(node).children("img").attr("title") || "").trim()).filter(Boolean))];
+    run.forEach((node) => $(node).children("img").removeAttr("title"));
+    const sourceLine = (tag) => $(`<${tag} class="photo-source"></${tag}>`).append($("<bdi></bdi>").text(sources.join(" · ")));
+    if (run.length === 1 && sources.length) {
+      const figure = $("<figure></figure>").append($(run[0]).children("img"), sourceLine("figcaption"));
+      $(run[0]).replaceWith(figure);
+    }
     if (run.length >= 2) {
       const galleryId = "gallery-" + Math.random().toString(36).slice(2, 9);
       const imgsHtml = run
@@ -43,6 +52,7 @@ function groupConsecutiveImages(html) {
       const countLabelAr = `${run.length} صور. مرّر أو استخدم الأسهم.`;
       const galleryHtml = `<p class="photo-count" data-en="${countLabelEn}" data-ar="${countLabelAr}"></p><div class="slide-viewer" id="${galleryId}">${imgsHtml}</div><div class="slide-nav"><button type="button" aria-label="Previous photo" onclick="document.getElementById('${galleryId}').scrollBy({left:-320,behavior:'smooth'})">‹</button><button type="button" aria-label="Next photo" onclick="document.getElementById('${galleryId}').scrollBy({left:320,behavior:'smooth'})">›</button></div>`;
       $(run[0]).before(galleryHtml);
+      if (sources.length) $(run[0]).before(sourceLine("p"));
       run.forEach((node) => $(node).remove());
     }
     i = j; // move past this whole run (grouped or not) and continue scanning
@@ -50,7 +60,104 @@ function groupConsecutiveImages(html) {
   return root.html();
 }
 
+const text = (v) => (typeof v === "string" ? v.trim() : "");
+
+// Tidies a pasted profile link: adds https:// if it's missing, drops the tracking
+// part the LinkedIn app adds when you share, and ignores anything that isn't a
+// web address.
+function cleanLink(value) {
+  let v = text(value);
+  if (!v) return "";
+  if (!/^https?:\/\//i.test(v)) {
+    if (/^[a-z][a-z0-9+.-]*:(?!\d)/i.test(v)) return "";
+    v = "https://" + v.replace(/^\/+/, "");
+  }
+  let url;
+  try {
+    url = new URL(v);
+  } catch (e) {
+    return "";
+  }
+  if (!url.hostname.includes(".")) return "";
+  if (/(^|\.)linkedin\.com$/.test(url.hostname)) {
+    const profile = url.pathname.match(/\/(in|company|school)\/([^/]+)/);
+    if (profile) return `https://www.linkedin.com/${profile[1]}/${profile[2]}/`;
+  }
+  return url.href;
+}
+
+// One tidy list of authors for every piece, whatever was filled in at /admin:
+// the "Authors" boxes, or a team name, or nothing (then it's Mudun Lab).
+function authorList(authors, teamEn, teamAr) {
+  const people = (Array.isArray(authors) ? authors : [])
+    .filter((a) => a && (text(a.name_en) || text(a.name_ar)))
+    .map((a) => {
+      const link = cleanLink(a.linkedin);
+      const host = link ? new URL(link).hostname.replace(/^www\./, "") : "";
+      return {
+        en: text(a.name_en) || text(a.name_ar),
+        ar: text(a.name_ar) || text(a.name_en),
+        link,
+        linkedin: /(^|\.)linkedin\.com$/.test(host),
+        host: /(^|\.)linkedin\.com$/.test(host) ? "LinkedIn" : host,
+        about_en: text(a.about_en) || text(a.about_ar),
+        about_ar: text(a.about_ar) || text(a.about_en),
+      };
+    });
+  if (people.length) return people;
+  return [
+    {
+      en: text(teamEn) || text(teamAr) || "Mudun Lab",
+      ar: text(teamAr) || text(teamEn) || "مدن لاب",
+      team: true,
+    },
+  ];
+}
+
+const isoDay = (d) => (d ? new Date(d).toISOString().slice(0, 10) : undefined);
+
+// The description of an article that Google and AI tools read. It names the real
+// people who wrote it, with the link that shows who they are.
+function articleData(piece, site) {
+  const org = { "@id": `${site.url}/#organization` };
+  const people = authorList(piece.authors, piece.author_en, piece.author_ar);
+  const author = people[0].team
+    ? org
+    : people.map((p) => ({
+        "@type": "Person",
+        name: p.en,
+        alternateName: p.ar !== p.en ? p.ar : undefined,
+        description: p.about_en || undefined,
+        url: p.link || undefined,
+        sameAs: p.link ? [p.link] : undefined,
+      }));
+  const languages = [text(piece.brief_en) && "en", text(piece.brief_ar) && "ar"].filter(Boolean);
+  const references = (piece.references || []).map((r) => text(r && r.text)).filter(Boolean);
+  const data = {
+    "@type": "Article",
+    headline: piece.title_en,
+    alternativeHeadline: piece.title_ar && piece.title_ar !== piece.title_en ? piece.title_ar : undefined,
+    description: piece.why_en,
+    image: encodeURI(decodeURI(site.url + (text(piece.cover) || "/uploads/site/og-image.png"))),
+    author,
+    creditText: people[0].team && people[0].en !== "Mudun Lab" ? people[0].en : undefined,
+    publisher: org,
+    datePublished: isoDay(piece.date),
+    dateCreated: isoDay(piece.date_created),
+    url: site.url + piece.url,
+    mainEntityOfPage: site.url + piece.url,
+    inLanguage: languages.length ? languages : ["en", "ar"],
+    citation: references.length ? references : undefined,
+  };
+  return JSON.stringify(data, null, 2).replace(/</g, "\\u003c");
+}
+
 module.exports = function (eleventyConfig) {
+  eleventyConfig.addFilter("authorList", authorList);
+  eleventyConfig.addFilter("articleData", articleData);
+  eleventyConfig.addFilter("cleanLink", cleanLink);
+  eleventyConfig.addFilter("isoDay", isoDay);
+
   // Renders the rich-text/markdown magazine content (headings, bold, inline
   // images pasted or dropped into the CMS editor) as real HTML on the page.
   eleventyConfig.addFilter("markdownify", function (str) {
@@ -96,7 +203,6 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/uploads": "uploads" });
   eleventyConfig.addPassthroughCopy({ "src/robots.txt": "robots.txt" });
   eleventyConfig.addPassthroughCopy({ "src/humans.txt": "humans.txt" });
-  eleventyConfig.addPassthroughCopy({ "src/llms.txt": "llms.txt" });
   eleventyConfig.addPassthroughCopy({ "src/_headers": "_headers" });
   eleventyConfig.addPassthroughCopy({ "src/_redirects": "_redirects" });
   // /uj: standalone interactive trip map for the UJ booth. Copied as-is (no layout, no template processing).
