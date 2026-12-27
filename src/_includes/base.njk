@@ -297,7 +297,12 @@
         if(response.ok){
           form.style.display = 'none';
           var ok = document.getElementById(okId);
-          if(ok) ok.classList.add('show');
+          if(ok){
+            ok.classList.add('show');
+            // The form has just disappeared, so bring the thank-you into view.
+            // Without this a phone is left looking at the footer.
+            ok.scrollIntoView({ block: 'center', behavior: 'instant' });
+          }
         } else {
           response.json().then(function(data){
             var msg = (data && data.errors && data.errors.length) ? data.errors.map(function(er){return er.message;}).join(', ') : formMsgs.error[lang];
