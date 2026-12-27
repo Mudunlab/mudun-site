@@ -4,9 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <script>
-// Set the reader's saved language on <html> BEFORE the page paints, so a
-// returning Arabic reader never sees a flash of English / LTR layout.
-(function(){try{var l=localStorage.getItem('mudun-lang');if(l==='ar'){var h=document.documentElement;h.lang='ar';h.dir='rtl';}}catch(e){}})();
+// Set the reader's language on <html> BEFORE the page paints, so an Arabic
+// reader never sees a flash of English / LTR layout. A link can ask for a
+// language with ?lang=ar or ?lang=en; otherwise the saved choice is used.
+(function(){var q=(location.search.match(/[?&]lang=(ar|en)(?=&|$)/)||[])[1],l=q;try{if(q)localStorage.setItem('mudun-lang',q);else l=localStorage.getItem('mudun-lang');}catch(e){}if(l==='ar'){var h=document.documentElement;h.lang='ar';h.dir='rtl';}})();
 </script>
 <title>{{ title }}</title>
 <meta name="description" content="{{ description or site.default_description }}" />
@@ -178,6 +179,18 @@
   var htmlEl=document.documentElement, body=document.body;
   var lang='en';
   try{ var saved=localStorage.getItem('mudun-lang'); if(saved==='ar'||saved==='en') lang=saved; }catch(e){}
+  // A language asked for in the link (?lang=ar) wins, then leaves the address,
+  // so the language button keeps working normally after a reload.
+  var asked=(location.search.match(/[?&]lang=(ar|en)(?=&|$)/)||[])[1];
+  if(asked){
+    lang=asked;
+    try{
+      if(localStorage.getItem('mudun-lang')===asked){
+        var rest=location.search.replace(/([?&])lang=(?:ar|en)(?=&|$)/,'$1').replace(/\?&/,'?').replace(/&&/,'&').replace(/[?&]$/,'');
+        history.replaceState(null,'',location.pathname+rest+location.hash);
+      }
+    }catch(e){}
+  }
 
   function applyLang(){
     htmlEl.lang=lang; htmlEl.dir=(lang==='ar')?'rtl':'ltr'; body.dataset.lang=lang;
@@ -228,12 +241,32 @@
     }
   });
 
+  // Messages shown if sending fails, in the reader's language
+  var formMsgs = {
+    boxes: { en: 'Please check all required boxes before sending. Each one confirms something we need in order to publish your work.',
+             ar: 'يُرجى تحديد كلّ المربّعات المطلوبة قبل الإرسال، فكلّ واحدٍ منها يؤكّد أمرًا نحتاجه لنشر عملك.' },
+    error: { en: 'Something went wrong. Please try again or email hello@mudunlab.org directly.',
+             ar: 'حدث خطأ ما. حاول مرّة أخرى، أو راسلنا مباشرةً على hello@mudunlab.org.' },
+    offline: { en: 'Network error. Please check your connection and try again, or email hello@mudunlab.org directly.',
+               ar: 'تعذّر الاتصال. تحقّق من اتصالك بالإنترنت وحاول مرّة أخرى، أو راسلنا مباشرةً على hello@mudunlab.org.' }
+  };
+  // Publish form: a title in either language is enough, so a writer who works
+  // only in Arabic is not stopped by an empty English title.
+  function needOneTitle(form){
+    var en = form.querySelector('[name="title_en"]'), ar = form.querySelector('[name="title_ar"]');
+    if(!en || !ar) return;
+    var none = !en.value.trim() && !ar.value.trim();
+    en.required = none && lang !== 'ar';
+    ar.required = none && lang === 'ar';
+  }
+
   // real form submission to Formspree, with success/error messaging
   function wireForm(formId, okId){
     var form = document.getElementById(formId);
     if(!form) return;
     form.addEventListener('submit', function(e){
       e.preventDefault();
+      needOneTitle(form);
       if(!form.checkValidity()){ form.reportValidity(); return; }
 
       // Explicit belt-and-suspenders check: every required checkbox must be ticked.
@@ -241,7 +274,7 @@
       // on some mobile browsers when a form has novalidate.)
       var uncheckedRequired = form.querySelector('input[type="checkbox"][required]:not(:checked)');
       if(uncheckedRequired){
-        alert('Please check all required boxes before sending. Each one confirms something we need in order to publish your work.');
+        alert(formMsgs.boxes[lang]);
         uncheckedRequired.focus();
         return;
       }
@@ -250,9 +283,15 @@
       var originalText = submitBtn ? submitBtn.textContent : '';
       if(submitBtn){ submitBtn.disabled = true; }
 
+      // Publish form: pass the first author's address on, so pressing Reply on
+      // the notification email reaches the author.
+      var data = new FormData(form);
+      var author = form.querySelector('[name="author_1_email"]');
+      if(author && author.value) data.append('_replyto', author.value);
+
       fetch(form.action, {
         method: 'POST',
-        body: new FormData(form),
+        body: data,
         headers: { 'Accept': 'application/json' }
       }).then(function(response){
         if(response.ok){
@@ -261,15 +300,15 @@
           if(ok) ok.classList.add('show');
         } else {
           response.json().then(function(data){
-            var msg = (data && data.errors && data.errors.length) ? data.errors.map(function(er){return er.message;}).join(', ') : 'Something went wrong. Please try again or email hello@mudunlab.org directly.';
+            var msg = (data && data.errors && data.errors.length) ? data.errors.map(function(er){return er.message;}).join(', ') : formMsgs.error[lang];
             alert(msg);
           }).catch(function(){
-            alert('Something went wrong. Please try again or email hello@mudunlab.org directly.');
+            alert(formMsgs.error[lang]);
           });
           if(submitBtn){ submitBtn.disabled = false; submitBtn.textContent = originalText; }
         }
       }).catch(function(){
-        alert('Network error. Please check your connection and try again, or email hello@mudunlab.org directly.');
+        alert(formMsgs.offline[lang]);
         if(submitBtn){ submitBtn.disabled = false; submitBtn.textContent = originalText; }
       });
     });
