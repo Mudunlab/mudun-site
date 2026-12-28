@@ -1,0 +1,282 @@
+{
+  "stops": {
+    "A": {
+      "en": "University Mosque",
+      "ar": "مسجد الجامعة"
+    },
+    "B": {
+      "en": "Main Gate",
+      "ar": "البوابة الرئيسية"
+    },
+    "C": {
+      "en": "Faculty of Agriculture",
+      "ar": "كلية الزراعة"
+    },
+    "D": {
+      "en": "University Hospital",
+      "ar": "مستشفى الجامعة"
+    },
+    "E": {
+      "en": "North campus",
+      "ar": "شمال الحرم"
+    }
+  },
+  "groups": [
+    {
+      "title_en": "Bus lines in Amman to the University of Jordan",
+      "title_ar": "خطوط الباص في عمّان إلى الجامعة الأردنية",
+      "sets": [
+        {
+          "name_en": "Amman Bus and BRT",
+          "name_ar": "باص عمّان والباص السريع",
+          "lines": [
+            {
+              "code": "11",
+              "en": "Mahatta – Abu Nsair",
+              "ar": "المحطة - أبو نصير",
+              "stops": [
+                "E",
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "colour": "#1f6fb4"
+            },
+            {
+              "code": "34",
+              "en": "UJ – Marj Al-Hamam (Al-Dalleh Circle)",
+              "ar": "الجامعة - مرج الحمام (دوار الدلّة)",
+              "stops": [
+                "B",
+                "C",
+                "D"
+              ],
+              "colour": "#d62728"
+            },
+            {
+              "code": "40",
+              "en": "UJ Mosque – Shafa Badran",
+              "ar": "مسجد الجامعة - شفا بدران",
+              "stops": [
+                "E",
+                "A"
+              ],
+              "colour": "#2ca02c"
+            },
+            {
+              "code": "64",
+              "en": "UJ Mosque – Umm Zuwaytinah (Abu Nsair Park)",
+              "ar": "مسجد الجامعة - أم زويتينة (حديقة أبو نصير)",
+              "stops": [
+                "E",
+                "A"
+              ],
+              "colour": "#ff7f0e"
+            },
+            {
+              "code": "98",
+              "en": "Tariq Station – Swaileh",
+              "ar": "محطة طارق - صويلح",
+              "stops": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "colour": "#9467bd"
+            },
+            {
+              "code": "99",
+              "en": "Jordan Museum – Swaileh",
+              "ar": "متحف الأردن - صويلح",
+              "stops": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "colour": "#8c564b"
+            },
+            {
+              "code": "100",
+              "en": "Marbat Bridge – Swaileh",
+              "ar": "جسر المربط - صويلح",
+              "stops": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "colour": "#e377c2"
+            },
+            {
+              "code": "104",
+              "en": "Zarqa – Swaileh",
+              "ar": "الزرقاء - صويلح",
+              "stops": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "colour": "#12a5b8"
+            },
+            {
+              "code": "106",
+              "en": "Raghadan – Swaileh",
+              "ar": "رغدان - صويلح",
+              "stops": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "colour": "#9a9417"
+            }
+          ]
+        },
+        {
+          "name_en": "Al-Mutakamela",
+          "name_ar": "خطوط المتكاملة",
+          "lines": [
+            {
+              "code": "CM113",
+              "en": "Umm Al-Basatin – UJ",
+              "ar": "أم البساتين - الجامعة",
+              "stops": [
+                "B",
+                "C",
+                "D"
+              ],
+              "colour": "#004c6d"
+            },
+            {
+              "code": "CM114",
+              "en": "Umm Al-Aswad – UJ",
+              "ar": "أم الأسود - الجامعة",
+              "stops": [
+                "B"
+              ],
+              "colour": "#b03a2e"
+            },
+            {
+              "code": "CM135",
+              "en": "Al-Asaker – UJ",
+              "ar": "العساكر - الجامعة",
+              "stops": [
+                "B"
+              ],
+              "colour": "#1e8449"
+            },
+            {
+              "code": "CM153",
+              "en": "Al-Jiza – UJ",
+              "ar": "الجيزة - الجامعة",
+              "stops": [
+                "B"
+              ],
+              "colour": "#d35400"
+            },
+            {
+              "code": "CM160",
+              "en": "Khreibet Al-Souq – UJ",
+              "ar": "خريبة السوق - الجامعة",
+              "stops": [
+                "B"
+              ],
+              "colour": "#6c3483"
+            },
+            {
+              "code": "CM161",
+              "en": "Al-Muqabalain – UJ",
+              "ar": "المقابلين - الجامعة",
+              "stops": [
+                "B"
+              ],
+              "colour": "#b7950b"
+            },
+            {
+              "code": "CM168",
+              "en": "Sahab – UJ",
+              "ar": "سحاب - الجامعة",
+              "stops": [
+                "B"
+              ],
+              "colour": "#34495e"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title_en": "Bus lines from the governorates to the University of Jordan",
+      "title_ar": "خطوط الباص من المحافظات إلى الجامعة الأردنية",
+      "sets": [
+        {
+          "lines": [
+            {
+              "code": "IR02",
+              "en": "Irbid – Swaileh",
+              "ar": "إربد - صويلح",
+              "stops": [
+                "B",
+                "D"
+              ],
+              "colour": "#E4572E"
+            },
+            {
+              "code": "JR01",
+              "en": "Jerash – North Terminal",
+              "ar": "جرش - مجمع الشمال",
+              "stops": [
+                "A",
+                "B",
+                "D"
+              ],
+              "colour": "#17795c"
+            },
+            {
+              "code": "JR02",
+              "en": "Jerash – Swaileh",
+              "ar": "جرش - صويلح",
+              "stops": [
+                "A",
+                "B",
+                "D"
+              ],
+              "colour": "#2E86C1"
+            },
+            {
+              "code": "AJAM02",
+              "en": "Ajloun – UJ Hospital",
+              "ar": "عجلون - مستشفى الجامعة",
+              "stops": [
+                "D"
+              ],
+              "colour": "#8E44AD"
+            },
+            {
+              "code": "SL01",
+              "en": "Salt – UJ Hospital",
+              "ar": "السلط - مستشفى الجامعة",
+              "stops": [
+                "D"
+              ],
+              "colour": "#E0A100"
+            },
+            {
+              "code": "TF06",
+              "en": "Tafileh – UJ",
+              "ar": "الطفيلة - الجامعة",
+              "stops": [
+                "B"
+              ],
+              "colour": "#C2185B"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 Bilingual (Arabic / English) platform on cities in Jordan. Built as a
 static site with **Eleventy** and edited through a no-code admin panel
-(**Sveltia CMS**). Hosted free on **Cloudflare Pages**.
+(**Sveltia CMS**). Hosted free on **Cloudflare**.
 
 You do **not** need to touch code to publish. You add and edit pieces at
 `/admin` in your browser. This README is here only so that, if anyone ever
@@ -33,6 +33,11 @@ summary are still needed in both languages.
 **Photo sources:** type the source in the photo's "Caption" box, or in "Cover photo
 source" for the cover. It shows as a small line under the photo.
 
+**Photos:** upload them as they are. The editor makes them lighter before saving, and
+the site then makes smaller copies for phones by itself. "What the cover photo shows"
+(and "Alt text" on a photo inside the text) is one plain line for people who cannot
+see the photo, and for Google Images.
+
 ---
 
 ## What's in here
@@ -42,6 +47,7 @@ src/
   index.njk .......... Home page
   about.njk .......... About + Founder's note
   field.njk, field/ .. Field projects (edited in code, not in /admin)
+  404.njk ............ The page shown for an address that doesn't exist
   research.njk ....... Research index (lists all research)
   magazine.njk ....... Magazine index (lists all magazine pieces)
   join.njk ........... Membership form
@@ -63,10 +69,18 @@ src/
   _data/
     brand.json ....... The two logos
     categories.json .. Category names in Arabic + English
+    ujlines.json ..... The bus lines and stops listed on the bus map page
 
   admin/
     index.html ....... Loads the CMS
     config.yml ....... Defines the /admin editor
+```
+
+Outside src/:
+```
+lib/languages.js ..... Makes the English and the Arabic version of every page
+lib/images.js ........ Makes light copies of photos, and link pictures
+wrangler.jsonc ....... How Cloudflare serves the site
 ```
 
 Each piece is a small text file with fields like `title_en`, `title_ar`,
@@ -83,7 +97,7 @@ npm start
 ```
 
 Then open `http://localhost:8080`. To build the final site: `npm run build`
-(output lands in `_site/`). Cloudflare Pages runs `npm run build` for you
+(output lands in `_site/`). Cloudflare runs `npm run build` for you
 automatically on every change, so you normally never do this yourself.
 
 ---
@@ -94,14 +108,25 @@ automatically on every change, so you normally never do this yourself.
   Update this file to add/change a social link (LinkedIn, Instagram, Facebook)
   and it updates everywhere on the site automatically. Leave a link blank
   (`""`) to hide that icon entirely.
-- `src/uploads/site/og-image.png` — the image shown when the site is shared on
-  LinkedIn, WhatsApp, etc. Replace this file (same name) to change it.
+- **Link pictures** (what WhatsApp and LinkedIn show): an article uses its own cover,
+  cropped by the site. Other pages use `src/uploads/site/share-en.jpg` and
+  `share-ar.jpg` (1200 by 630). A page can have its own with `share_picture:` at the
+  top of its file. Apps keep the picture they loaded first, so give a new picture a
+  new file name.
+- **Titles and descriptions** for Google: `title`, `description`, `ar_title` and
+  `ar_description` at the top of each page's file. Articles use their title and
+  one-line summary.
+- **Arabic in Google:** an article's Arabic page is listed once its Arabic text is
+  filled in. Until then Google is pointed to the English one, and the other way round.
+- `src/feed.njk` — writes `/feed.xml`, a news feed of the latest pieces.
 - `src/uploads/site/favicon.ico` and friends — the small icon shown in browser
   tabs and phone home screens.
 - `src/sitemap.njk` and `src/robots.txt` — tell Google what pages exist. These
-  are automatic; you never need to touch them. Cloudflare can add its own rules
-  above robots.txt, including rules that keep AI tools out. They are set in the
-  Cloudflare dashboard, not here.
+  are automatic; you never need to touch them.
+- **AI tools are allowed in** (Ahmad's choice, 28 December 2026). That is set in the
+  Cloudflare dashboard under Security, Settings, "AI Crawler and Agent access
+  policies", with "Bot Preference Sync" off so Cloudflare adds nothing to robots.txt.
+- **www** sends people to mudunlab.org. That is a Redirect Rule in Cloudflare.
 - `src/llms.njk` — writes `/llms.txt`, a plain list of the site's pages and
   pieces with their authors, for AI tools. It updates itself with every piece.
 
@@ -113,8 +138,9 @@ at formspree.io — the two forms are named "Mudun — Join" and "Mudun — Publ
 
 ## Notes
 
-- **Language:** every page is fully Arabic + English. The toggle in the header
-  switches the whole site and remembers your choice.
+- **Language:** every page has two addresses, `/about/` in English and `/ar/about/`
+  in Arabic, made from the same file. The button in the header goes from one to the
+  other and remembers the choice. Links ending in `?lang=ar` still work.
 - **Big files** (video, large datasets): link them from Google Drive or YouTube
   rather than uploading them here.
 - **The forms** (Join, Publish) submit to Formspree and arrive at hello@mudunlab.org.

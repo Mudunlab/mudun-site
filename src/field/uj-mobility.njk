@@ -1,7 +1,12 @@
 ---
 layout: base.njk
-title: "Mobility with Confidence: University of Jordan · Mudun Field"
-description: "Draw your trip to the University of Jordan on the map, and download free bus maps. A Mobility with Confidence initiative with Mudun Lab, in partnership with Amman Vision."
+title: "Free bus maps to the University of Jordan · Mudun Lab"
+description: "22 bus lines to the University of Jordan on three free maps: Amman Bus, the BRT, Al-Mutakamela and the governorates, with the stops on campus."
+ar_title: "خرائط باصات مجانية للجامعة الأردنية · مدن لاب"
+ar_description: "خطوط الباص إلى الجامعة الأردنية: باص عمّان، الباص السريع، المتكاملة، وخطوط المحافظات. لاقي خطك ووين بتنزل، ونزّل خرائط الباصات مجاناً."
+trail_en: "Mobility with Confidence: University of Jordan"
+trail_ar: "تنقّل بثقة: الجامعة الأردنية"
+share_picture: /uploads/field/uj/share-bus-maps.jpg
 permalink: /field/uj-mobility/index.html
 ---
 <style>
@@ -37,7 +42,15 @@ permalink: /field/uj-mobility/index.html
   .uj-print b{font-family:var(--font-display)}
   .uj-print small{display:block;color:var(--asphalt-soft);font-size:.85rem;margin-top:2px}
   .uj-note{margin-top:1rem;font-size:.9rem;color:var(--asphalt-soft);max-width:62ch}
-  .uj-box{background:var(--limestone);border-radius:14px;padding:clamp(18px,3vw,28px);max-width:760px}
+  .uj-box{background:var(--paper);border:1px solid var(--sand-line);border-radius:14px;padding:clamp(18px,3vw,28px);max-width:760px}
+  .uj-logos{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:.7rem}.uj-logos img{height:40px;width:auto;display:block}
+  .uj-group{margin-top:clamp(28px,4vw,40px)}.uj-group > h3{font-size:1.2rem;margin:0 0 .2rem}
+  .uj-set{margin:1rem 0 .5rem;font-weight:600;color:var(--green-deep);font-size:.95rem}
+  .uj-lines{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
+  .uj-lines li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:2px 12px;align-content:center;background:var(--paper);border:1px solid var(--sand-line);border-radius:10px;padding:11px 14px}
+  .uj-lines b{grid-row:span 2;align-self:stretch;display:flex;align-items:center;font-family:'Archivo',system-ui,sans-serif;font-size:1.02rem;border-inline-start:5px solid var(--c);padding-inline-start:10px}
+  .uj-lines span{font-weight:600;line-height:1.35}
+  .uj-lines small{color:var(--asphalt-soft);font-size:.86rem;line-height:1.45}
   .uj-box p{margin:.4rem 0 0;color:var(--asphalt-soft)}
   @media (max-width:820px){.uj-hero{grid-template-columns:1fr}.uj-phone{max-width:220px}.uj-poster{max-width:240px}.uj-steps,.uj-walls,.uj-maps{grid-template-columns:1fr}.uj-wall img{max-height:360px}}
 </style>
@@ -61,9 +74,13 @@ permalink: /field/uj-mobility/index.html
           </div>
           <p class="partners" data-en="A Mobility with Confidence initiative with Mudun Lab, in partnership with Amman Vision."
              data-ar="مبادرة تنقّل بثقة مع مدن لاب، بالشراكة مع رؤية عمّان."></p>
-          <img src="/uploads/field/uj/vision-city-bus-logo.png" alt="Vision City Bus" style="height:40px;width:auto;margin-top:.7rem;display:block">
+          <div class="uj-logos">
+            <img src="/uploads/field/uj/vision-city-bus-logo.png" alt="Amman Vision (Vision City Bus)" data-ar-alt="رؤية عمّان">
+            <img data-only="en" src="/uploads/field/uj/university-of-jordan-logo.png" alt="The University of Jordan" style="height:36px">
+            <img data-only="ar" src="/uploads/field/uj/university-of-jordan-logo-ar.png" alt="الجامعة الأردنية" style="height:36px">
+          </div>
         </div>
-        <img class="uj-poster" src="/uploads/field/uj/map-amman-lines-thumb.jpg" alt="Map of Amman bus lines to the University of Jordan" width="422" height="597">
+        <img class="uj-poster" src="/uploads/field/uj/map-amman-lines-thumb.jpg" alt="Map of Amman bus lines to the University of Jordan" data-ar-alt="خريطة خطوط الباص في عمّان إلى الجامعة الأردنية" width="422" height="597">
       </div>
 
       <div class="uj-sec">
@@ -74,7 +91,7 @@ permalink: /field/uj-mobility/index.html
           <div><b data-en="2 · Draw each leg" data-ar="٢ · ارسم كل مرحلة"></b><p data-en="Walk, bus, BRT, coaster or service taxi: add each part of the trip with how long you waited and rode." data-ar="مشي، باص، باص سريع، كوستر أو سرفيس: أضف كل مرحلة مع وقت الانتظار والمشوار."></p></div>
           <div><b data-en="3 · See all trips" data-ar="٣ · شوف كل الرحلات"></b><p data-en="Your trip joins a live map of everyone's trips." data-ar="رحلتك بتنضاف لخريطة مباشرة لكل الرحلات."></p></div>
         </div>
-        <p class="uj-note" data-en="No name, phone number or email is collected. Results will be published here, in aggregate, and shared with the people who run the buses."
+        <p class="uj-note" data-en="No name, phone number or email is collected. Results are published here, in aggregate, and shared with the people who run the buses."
            data-ar="ما بنجمع اسم ولا رقم هاتف ولا إيميل. النتائج بتنشر هون بشكل مجمّع، وبتوصل للجهات المسؤولة عن الباصات."></p>
       </div>
 
@@ -85,13 +102,13 @@ permalink: /field/uj-mobility/index.html
            data-ar="مجانية للطلاب ولأي حدا. احفظ الصورة على هاتفك، أو اطبع ملف الـPDF لجدار كلية أو نادي أو سكن."></p>
         <div class="uj-maps">
           {%- set maps = [
-            ["amman-lines", "Amman lines to UJ", "خطوط عمّان للجامعة", "Amman Bus, BRT and Al-Mutakamela", "باص عمّان، الباص السريع، والمتكاملة"],
-            ["governorate-lines", "From the governorates", "من المحافظات", "Irbid, Jerash, Ajloun, Salt and Tafileh", "إربد، جرش، عجلون، السلط، الطفيلة"],
-            ["uj-campus-stops", "UJ campus stops", "محطات الجامعة", "Every stop on campus and the lines that use it", "كل محطة بالجامعة والخطوط اللي بتوقف عندها"]
+            ["amman-lines", "Amman lines to UJ", "خطوط عمّان للجامعة", "Amman Bus, BRT and Al-Mutakamela", "باص عمّان، الباص السريع، والمتكاملة", "Map of the Amman Bus, BRT and Al-Mutakamela lines to the University of Jordan", "خريطة خطوط الباص في عمّان إلى الجامعة الأردنية"],
+            ["governorate-lines", "From the governorates", "من المحافظات", "Irbid, Jerash, Ajloun, Salt and Tafileh", "إربد، جرش، عجلون، السلط، الطفيلة", "Map of the bus lines from Irbid, Jerash, Ajloun, Salt and Tafileh to the University of Jordan", "خريطة خطوط الباص من المحافظات إلى الجامعة الأردنية"],
+            ["uj-campus-stops", "UJ campus stops", "محطات الجامعة", "Every stop on campus and the lines that use it", "كل محطة بالجامعة والخطوط اللي بتوقف عندها", "Map of the bus stops at the University of Jordan and the lines that use each one", "دليل محطات الجامعة الأردنية"]
           ] %}
           {%- for m in maps %}
           <div class="uj-map">
-            <a href="/uploads/field/uj/map-{{ m[0] }}.jpg" target="_blank" rel="noopener"><img src="/uploads/field/uj/map-{{ m[0] }}-thumb.jpg" alt="{{ m[1] }}" loading="lazy" width="422" height="597"></a>
+            <a href="/uploads/field/uj/map-{{ m[0] }}.jpg" target="_blank" rel="noopener"><img src="/uploads/field/uj/map-{{ m[0] }}-thumb.jpg" alt="{{ m[5] }}" data-ar-alt="{{ m[6] }}" loading="lazy" width="422" height="597"></a>
             <h3 data-en="{{ m[1] }}" data-ar="{{ m[2] }}"></h3>
             <p data-en="{{ m[3] }}" data-ar="{{ m[4] }}"></p>
             <div class="uj-map-btns">
@@ -103,6 +120,21 @@ permalink: /field/uj-mobility/index.html
         </div>
         <p class="uj-note" data-en="Updated November 2026. Routes change: check live buses and times in the Amman Bus app. Line data: Amman Vision. Base map © OpenStreetMap contributors."
            data-ar="محدّث: تشرين الثاني ٢٠٢٦. الخطوط ممكن تتغيّر: تابع الباصات والمواعيد مباشرة على تطبيق Amman Bus. بيانات الخطوط: رؤية عمّان. خريطة الأساس © مساهمو OpenStreetMap."></p>
+
+        {# ---- The same lines as text: for a quick look on a phone, for screen readers, and so a search for one line finds this page. From src/_data/ujlines.json ---- #}
+        {%- for g in ujlines.groups %}
+        <div class="uj-group">
+          <h3 data-en="{{ g.title_en }}" data-ar="{{ g.title_ar }}"></h3>
+          {%- for set in g.sets %}
+          {% if set.name_en %}<p class="uj-set" data-en="{{ set.name_en }}" data-ar="{{ set.name_ar }}"></p>{% else %}<p class="uj-set" data-en="Irbid, Jerash, Ajloun, Salt and Tafileh" data-ar="إربد، جرش، عجلون، السلط، الطفيلة"></p>{% endif %}
+          <ul class="uj-lines">
+            {%- for l in set.lines %}
+            <li style="--c:{{ l.colour }}"><b>{{ l.code }}</b><span data-en="{{ l.en }}" data-ar="{{ l.ar }}"></span><small data-en="Stops: {% for k in l.stops %}{{ ujlines.stops[k].en }}{% if not loop.last %}, {% endif %}{% endfor %}" data-ar="المحطات: {% for k in l.stops %}{{ ujlines.stops[k].ar }}{% if not loop.last %}، {% endif %}{% endfor %}"></small></li>
+            {%- endfor %}
+          </ul>
+          {%- endfor %}
+        </div>
+        {%- endfor %}
       </div>
 
       <div class="uj-sec">

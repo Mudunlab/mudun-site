@@ -1,0 +1,31 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel>
+  <title>Mudun Lab</title>
+  <link>{{ site.url }}/</link>
+  <description>{{ site.default_description }}</description>
+  <language>en</language>
+  <atom:link href="{{ site.url }}/feed.xml" rel="self" type="application/rss+xml"/>
+  {%- set pieces = [] %}
+  {%- for e in collections.research %}{% if e.data.status != "preparation" %}{% set pieces = (pieces.push(e), pieces) %}{% endif %}{% endfor %}
+  {%- for e in collections.magazine %}{% if e.data.status != "preparation" %}{% set pieces = (pieces.push(e), pieces) %}{% endif %}{% endfor %}
+  {%- for e in pieces | sort(true, false, "data.date") %}
+  {%- set langs = e.data | readyLanguages %}
+  {%- set address = site.url + ("" if "en" in langs else "/ar") + e.url %}
+  <item>
+    <title>{{ e.data.title_en }}</title>
+    <link>{{ address }}</link>
+    <guid isPermaLink="true">{{ address }}</guid>
+    <description>{{ e.data.why_en }}</description>
+    <pubDate>{{ e.data.date | feedDate }}</pubDate>
+    {%- for p in e.data.authors | authorList(e.data.author_en, e.data.author_ar) %}
+    <dc:creator>{{ p.en }}</dc:creator>
+    {%- endfor %}
+  </item>
+  {%- endfor %}
+</channel>
+</rss>

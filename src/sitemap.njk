@@ -3,15 +3,32 @@ permalink: /sitemap.xml
 eleventyExcludeFromCollections: true
 ---
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 {%- for entry in collections.all %}
-{%- if "/admin/" not in entry.url %}
+{%- set piece = entry.data.type == "research" or entry.data.type == "magazine" %}
+{%- if "/admin/" not in entry.url and entry.data.status != "preparation" %}
+{%- set langs = entry.data | readyLanguages %}
+{%- for l in ["en", "ar"] %}{% if l in langs %}
   <url>
-    <loc>{{ site.url }}{{ entry.url }}</loc>
-    {%- if entry.date %}
-    <lastmod>{{ entry.date.toISOString() }}</lastmod>
+    <loc>{{ site.url }}{% if l == "ar" %}/ar{% endif %}{{ entry.url }}</loc>
+    {%- if langs == "en ar" %}
+    <xhtml:link rel="alternate" hreflang="en" href="{{ site.url }}{{ entry.url }}"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="{{ site.url }}/ar{{ entry.url }}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ entry.url }}"/>
+    {%- endif %}
+    {%- if piece %}
+    <lastmod>{{ entry.data.updated or entry.data.date | isoDay }}</lastmod>
+    {%- if entry.data.cover %}
+    <image:image><image:loc>{{ site.url }}{{ entry.data.cover | urlencode | replace("%2F", "/") | replace("%25", "%") }}</image:loc></image:image>
+    {%- endif %}
+    {%- endif %}
+    {%- if entry.url == "/field/uj-mobility/" %}
+    {%- for m in ["amman-lines", "governorate-lines", "uj-campus-stops"] %}
+    <image:image><image:loc>{{ site.url }}/uploads/field/uj/map-{{ m }}.jpg</image:loc></image:image>
+    {%- endfor %}
     {%- endif %}
   </url>
+{%- endif %}{% endfor %}
 {%- endif %}
 {%- endfor %}
 </urlset>

@@ -8,9 +8,16 @@
 <meta name="robots" content="noindex">
 <meta property="og:title" content="ركبت معنا؟ 🚌">
 <meta property="og:description" content="شو نوعك كراكب باص؟ رحلة قصيرة عن تطبيق الباص، دقيقتين وبدون اسم.">
+<meta property="og:site_name" content="مدن لاب">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_JO">
+<meta property="og:image" content="https://mudunlab.org/uploads/site/share-ar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="مدن لاب">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f3eee4">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Archivo:wght@600;800&display=swap">
+<link rel="stylesheet" href="/uploads/fonts/fonts.css">
 <style>
 :root{
   --limestone:#f3eee4;--paper:#fffdf8;--asphalt:#232323;--ink2:#55524b;--line:#d9cfbd;--soft:#ece5d7;
@@ -368,7 +375,7 @@ R.result=()=>{const T=TYPES[S.type];const IG='<svg viewBox="0 0 24 24" width="16
   <button class="btn green" id="share">📤 ابعتها لصاحبك، شو بيطلع؟</button>
   <a class="fcard" href="https://www.instagram.com/mudun.lab/" target="_blank" rel="noopener"><img src="${LOGO.mudun}" alt=""><div><b>مدن لاب</b><span>بحث وتوعية عن تصميم المدن في الأردن</span></div><i>${IG}تابع</i></a>
   <a class="fcard" href="https://www.instagram.com/mobilitywithconfidence/" target="_blank" rel="noopener"><img src="${LOGO.mwc}" class="fl-mwc" alt=""><div><b>تنقّل بثقة</b><span>مبادرة لتجربة نقل عام أسهل</span></div><i>${IG}تابع</i></a>
-  <p class="fine">بدك خرائط باصات الجامعة الأردنية؟ <a href="/field/uj-mobility/" style="color:var(--green-deep)">حمّلها مجاناً</a></p></section>`;
+  <p class="fine">بدك خرائط باصات الجامعة الأردنية؟ <a href="/ar/field/uj-mobility/" style="color:var(--green-deep)">حمّلها مجاناً</a></p></section>`;
   document.getElementById('share').onclick=async()=>{const url='https://mudunlab.org/app?s=share';const text=`طلعت «${T.n}» ${T.e} بـ«ركبت معنا؟» 🚌 إنت شو بتطلع؟`;
     try{if(navigator.share){await navigator.share({title:'ركبت معنا؟',text,url});return;}}catch(e){return;}
     try{await navigator.clipboard.writeText(text+' '+url);toast('انسخ الرابط ✔️');}catch(e){toast(url);}};

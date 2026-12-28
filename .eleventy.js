@@ -1,5 +1,10 @@
+const fs = require("fs");
+const path = require("path");
 const cheerio = require("cheerio");
 const MarkdownIt = require("markdown-it");
+const { lightenPictures, sharePicture, describe } = require("./lib/images.js");
+const { makePage, readyLanguages, plainArabic, arabicAddress } = require("./lib/languages.js");
+const site = require("./src/_data/site.json");
 const md = new MarkdownIt({ html: false, linkify: true });
 
 const escapeHtml = md.utils.escapeHtml;
@@ -9,7 +14,8 @@ const escapeHtml = md.utils.escapeHtml;
 //   <figure><img src="…" alt="…"><figcaption>…</figcaption></figure>
 // Raw HTML is switched off in articles, so those photos are picked out first and
 // put back as real photos, with their caption, once the rest has been rendered.
-function renderArticle(markdown) {
+// "level" is where its own headings start: 2 right under the title, 3 under "The brief".
+function renderArticle(markdown, level) {
   const photos = [];
   const source = markdown.replace(/<figure>((?:(?!<\/?figure>)[\s\S])*)<\/figure>/g, (whole, inner) => {
     const $ = cheerio.load(inner, null, false);
@@ -29,7 +35,7 @@ function renderArticle(markdown) {
     if (!photo) return mark;
     return photo.link ? `<a href="${escapeHtml(photo.link)}">${photo.html}</a>` : photo.html;
   });
-  return groupConsecutiveImages(html, photos);
+  return groupConsecutiveImages(html, photos, level || 2);
 }
 
 // A caption can hold bold, italic and links. Everything else becomes plain text.
@@ -52,9 +58,20 @@ function cleanCaption(nodes, insideLink) {
 // photos in a row) and turn each run into a swipeable gallery — reusing the
 // same slide-viewer used for presentations. A single photo stays as it is, with
 // its source line underneath if one was typed (in its "Caption" or "Title" box).
-function groupConsecutiveImages(html, photos) {
+function groupConsecutiveImages(html, photos, level) {
   const $ = cheerio.load(`<div id="_root">${html}</div>`);
   const root = $("#_root");
+
+  // Whichever heading size the writer picked first, the page's headings go down one
+  // step at a time. The size they see stays the one they picked.
+  const headings = root.find("h1,h2,h3,h4,h5,h6").toArray();
+  const shift = headings.length ? level - Math.min(...headings.map((h) => +h.name[1])) : 0;
+  if (shift) {
+    for (const h of headings) {
+      $(h).addClass("as-" + h.name);
+      h.name = h.tagName = "h" + Math.min(6, +h.name[1] + shift);
+    }
+  }
 
   function isLoneImageParagraph(node) {
     const $el = $(node);
@@ -177,39 +194,66 @@ function authorList(authors, teamEn, teamAr) {
 const isoDay = (d) => (d ? new Date(d).toISOString().slice(0, 10) : undefined);
 
 // The description of an article that Google and AI tools read. It names the real
-// people who wrote it, with the link that shows who they are.
-function articleData(piece, site) {
+// people who wrote it, with the link that shows who they are. "language" is the
+// language of the page it goes on.
+function articleData(piece, site, language) {
+  const ready = readyLanguages(piece).split(" ");
+  const arabic = language === "ar" && ready.includes("ar");
+  const address = site.url + (arabic || !ready.includes("en") ? arabicAddress(piece.url) : piece.url);
   const org = { "@id": `${site.url}/#organization` };
   const people = authorList(piece.authors, piece.author_en, piece.author_ar);
   const author = people[0].team
     ? org
     : people.map((p) => ({
         "@type": "Person",
-        name: p.en,
-        alternateName: p.ar !== p.en ? p.ar : undefined,
-        description: p.about_en || undefined,
+        name: arabic ? p.ar : p.en,
+        alternateName: p.ar !== p.en ? (arabic ? p.en : p.ar) : undefined,
+        description: (arabic ? p.about_ar : p.about_en) || undefined,
         url: p.link || undefined,
         sameAs: p.link ? [p.link] : undefined,
       }));
-  const languages = [text(piece.brief_en) && "en", text(piece.brief_ar) && "ar"].filter(Boolean);
   const references = (piece.references || []).map((r) => text(r && r.text)).filter(Boolean);
   const data = {
     "@type": "Article",
-    headline: piece.title_en,
-    alternativeHeadline: piece.title_ar && piece.title_ar !== piece.title_en ? piece.title_ar : undefined,
-    description: piece.why_en,
-    image: encodeURI(decodeURI(site.url + (text(piece.cover) || "/uploads/site/og-image.png"))),
+    "@id": address + "#article",
+    headline: arabic ? plainArabic(piece.title_ar) : piece.title_en,
+    alternativeHeadline: piece.title_ar && piece.title_ar !== piece.title_en ? (arabic ? piece.title_en : piece.title_ar) : undefined,
+    description: arabic ? plainArabic(piece.why_ar) : piece.why_en,
+    image: encodeURI(decodeURI(site.url + (text(piece.cover) || "/uploads/site/share-en.jpg"))),
     author,
     creditText: people[0].team && people[0].en !== "Mudun Lab" ? people[0].en : undefined,
     publisher: org,
     datePublished: isoDay(piece.date),
     dateCreated: isoDay(piece.date_created),
-    url: site.url + piece.url,
-    mainEntityOfPage: site.url + piece.url,
-    inLanguage: languages.length ? languages : ["en", "ar"],
+    url: address,
+    mainEntityOfPage: address,
+    isPartOf: { "@id": `${site.url}/#website` },
+    inLanguage: arabic || !ready.includes("en") ? "ar" : "en",
     citation: references.length ? references : undefined,
   };
-  return JSON.stringify(data, null, 2).replace(/</g, "\\u003c");
+  return asScript(data);
+}
+
+const asScript = (data) => JSON.stringify(data, null, 2).replace(/</g, "\\u003c");
+
+// Where a page sits on the site (Research > the study), which Google can show
+// above the title instead of the bare address.
+const SECTIONS = {
+  "/research/": { en: "Research", ar: "الأبحاث" },
+  "/magazine/": { en: "Magazine", ar: "المجلّة" },
+  "/field/": { en: "Field", ar: "الميدان" },
+};
+function trailData(url, titleEn, titleAr, language) {
+  const section = Object.keys(SECTIONS).find((s) => url && url.startsWith(s) && url !== s);
+  if (!section) return "";
+  const at = (u) => site.url + (language === "ar" ? arabicAddress(u) : u);
+  return asScript({
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: plainArabic(SECTIONS[section][language]) || SECTIONS[section][language], item: at(section) },
+      { "@type": "ListItem", position: 2, name: language === "ar" ? plainArabic(titleAr) || titleEn : titleEn, item: at(url) },
+    ],
+  });
 }
 
 module.exports = function (eleventyConfig) {
@@ -217,11 +261,16 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("articleData", articleData);
   eleventyConfig.addFilter("cleanLink", cleanLink);
   eleventyConfig.addFilter("isoDay", isoDay);
+  eleventyConfig.addFilter("trailData", trailData);
+  eleventyConfig.addFilter("readyLanguages", readyLanguages);
+  eleventyConfig.addFilter("plainArabic", plainArabic);
+  // A date in the form news readers (RSS) expect
+  eleventyConfig.addFilter("feedDate", (d) => new Date(d).toUTCString());
 
   // Renders the rich-text/markdown magazine content (headings, bold, inline
   // images pasted or dropped into the CMS editor) as real HTML on the page.
-  eleventyConfig.addFilter("markdownify", function (str) {
-    return renderArticle(str || "");
+  eleventyConfig.addFilter("markdownify", function (str, level) {
+    return renderArticle(str || "", level);
   });
 
   // Some slide list items are saved as plain strings, others as {slide: "..."}
@@ -261,6 +310,7 @@ module.exports = function (eleventyConfig) {
   // Copy the CMS admin panel and uploaded media straight through to the built site
   eleventyConfig.addPassthroughCopy({ "src/admin": "admin" });
   eleventyConfig.addPassthroughCopy({ "src/uploads": "uploads" });
+  eleventyConfig.addPassthroughCopy({ "src/_includes/fonts.css": "uploads/fonts/fonts.css" });
   eleventyConfig.addPassthroughCopy({ "src/robots.txt": "robots.txt" });
   eleventyConfig.addPassthroughCopy({ "src/humans.txt": "humans.txt" });
   eleventyConfig.addPassthroughCopy({ "src/_headers": "_headers" });
@@ -289,27 +339,41 @@ module.exports = function (eleventyConfig) {
       .sort((a, b) => (b.data.date || 0) - (a.data.date || 0));
   });
 
-  // Bake the English text into every element at build time, so the page
-  // is fully readable even before (or without) JavaScript. The language
-  // toggle still works exactly as before — it just overwrites this text.
-  eleventyConfig.addTransform("bake-english-text", function (content) {
-    if (this.page.outputPath && this.page.outputPath.endsWith(".html")) {
-      const $ = cheerio.load(content);
-      $("[data-en]").each(function () {
-        const el = $(this);
-        if (!el.text().trim() && el.children().length === 0) {
-          el.text(el.attr("data-en"));
+  // Turns every page into its English and its Arabic version (see lib/languages.js),
+  // with pictures that are light enough for a phone (see lib/images.js).
+  const arabicPages = new Map();
+  async function finish($, output) {
+    for (const node of $('meta[property="og:image"]').toArray()) {
+      const tag = $(node);
+      const local = (tag.attr("content") || "").replace(site.url, "");
+      if (tag.attr("data-crop") !== undefined) {
+        tag.removeAttr("data-crop");
+        const picture = await sharePicture(local, output);
+        if (picture) {
+          tag.attr("content", site.url + encodeURI(decodeURI(picture.address)));
+          $('meta[property="og:image:width"]').attr("content", String(picture.width));
+          $('meta[property="og:image:height"]').attr("content", String(picture.height));
         }
-      });
-      $("[data-en-ph]").each(function () {
-        const el = $(this);
-        if (!el.attr("placeholder")) {
-          el.attr("placeholder", el.attr("data-en-ph"));
-        }
-      });
-      return $.html();
+      }
+      $('meta[name="twitter:image"]').attr("content", tag.attr("content"));
     }
-    return content;
+    await lightenPictures($, output);
+    return $.html();
+  }
+  eleventyConfig.addTransform("two-languages", async function (content) {
+    const target = this.page.outputPath;
+    if (!target || !target.endsWith(".html") || !content.includes("data-langs=")) return content;
+    const output = eleventyConfig.dir && eleventyConfig.dir.output ? eleventyConfig.dir.output : "_site";
+    const inside = path.relative(output, target);
+    arabicPages.set(path.join(output, "ar", inside), await finish(makePage(content, this.page.url, "ar", site), output));
+    return finish(makePage(content, this.page.url, "en", site), output);
+  });
+  eleventyConfig.on("eleventy.after", () => {
+    for (const [file, html] of arabicPages) {
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, html);
+    }
+    console.log(`[languages] ${arabicPages.size} Arabic pages written`);
   });
 
   return {

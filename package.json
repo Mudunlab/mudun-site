@@ -1,7 +1,7 @@
 {
   "name": "mudun-site",
   "version": "1.0.0",
-  "description": "Mudun — urban planning & cities platform for Jordan",
+  "description": "Mudun Lab: website",
   "scripts": {
     "start": "eleventy --serve",
     "build": "eleventy"
@@ -13,5 +13,8 @@
   },
   "dependencies": {
     "markdown-it": "^14.3.0"
+  },
+  "optionalDependencies": {
+    "sharp": "^0.35.0"
   }
 }

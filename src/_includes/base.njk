@@ -1,27 +1,35 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+{%- set article = og_type == "article" %}
+{%- set people = authors | authorList(author_en, author_ar) %}
+{%- set piece = { type: type, status: status, title_en: title_en, title_ar: title_ar, why_en: why_en, why_ar: why_ar, date: date, date_created: date_created, cover: cover, authors: authors, author_en: author_en, author_ar: author_ar, brief_en: brief_en, brief_ar: brief_ar, ar_ready: ar_ready, findings: findings, references: references, url: page.url } %}
+<html lang="en" dir="ltr" data-langs="{{ piece | readyLanguages }}">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <script>
-// Set the reader's language on <html> BEFORE the page paints, so an Arabic
-// reader never sees a flash of English / LTR layout. A link can ask for a
-// language with ?lang=ar or ?lang=en; otherwise the saved choice is used.
-(function(){var q=(location.search.match(/[?&]lang=(ar|en)(?=&|$)/)||[])[1],l=q;try{if(q)localStorage.setItem('mudun-lang',q);else l=localStorage.getItem('mudun-lang');}catch(e){}if(l==='ar'){var h=document.documentElement;h.lang='ar';h.dir='rtl';}})();
+// Every page has an English address (/about/) and an Arabic one (/ar/about/).
+// Someone who chose Arabic on an earlier visit is taken to the Arabic one, and
+// ?lang=ar or ?lang=en at the end of a link opens that language.
+(function(){
+  var h=document.documentElement, twin=h.getAttribute('data-twin'), here=h.lang, saved,
+      asked=(location.search.match(/[?&]lang=(ar|en)(?=&|$)/)||[])[1];
+  try{ if(asked) localStorage.setItem('mudun-lang',asked); saved=localStorage.getItem('mudun-lang'); }catch(e){}
+  var want=asked||(here==='en'&&saved==='ar'?'ar':here);
+  var rest=location.search.replace(/([?&])lang=(?:ar|en)(?=&|$)/,'$1').replace(/\?&/,'?').replace(/&&/,'&').replace(/[?&]$/,'')+location.hash;
+  if(twin&&want!==here){ h.style.visibility='hidden'; setTimeout(function(){h.style.visibility='';},2500); location.replace(twin+rest); }
+  else if(asked){ try{ history.replaceState(null,'',location.pathname+rest); }catch(e){} }
+})();
 </script>
-<title>{{ title }}</title>
-<meta name="description" content="{{ description or site.default_description }}" />
-{% if og_type == "article" -%}
-{% set people = authors | authorList(author_en, author_ar) -%}
-<meta name="author" content="{% for p in people %}{% if not loop.first %}, {% endif %}{{ p.en }}{% endfor %}" />
+<title data-ar="{{ ar_title | plainArabic }}">{{ title }}</title>
+<meta name="description" content="{{ description or site.default_description }}" data-ar="{{ (ar_description or site.default_description_ar) | plainArabic }}" />
+<meta name="robots" content="{% if status == 'preparation' %}noindex{% else %}index, follow, max-image-preview:large, max-snippet:-1{% endif %}" />
+{% if article -%}
+<meta name="author" content="{% for p in people %}{% if not loop.first %}, {% endif %}{{ p.en }}{% endfor %}" data-ar="{% for p in people %}{% if not loop.first %}، {% endif %}{{ p.ar }}{% endfor %}" />
 {%- else -%}
-<meta name="author" content="Mudun Lab" />
+<meta name="author" content="Mudun Lab" data-ar="مدن لاب" />
 {%- endif %}
 <meta name="theme-color" content="#27B38D" />
 <meta name="format-detection" content="telephone=no" />
-
-<!-- Canonical + language alternates (bilingual signal to Google) -->
-<link rel="canonical" href="{{ site.url }}{{ page.url }}" />
 
 <!-- Favicon set -->
 <link rel="icon" href="/uploads/site/favicon.ico" sizes="any">
@@ -30,36 +38,43 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/uploads/site/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/uploads/site/icon-192.png">
 <link rel="manifest" href="/uploads/site/manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Mudun Lab" href="/feed.xml">
 
-<!-- Open Graph (LinkedIn, WhatsApp, Facebook link previews) -->
+<!-- What WhatsApp, LinkedIn and Facebook show when a link is shared: an article's
+     own cover, a page's own picture (share_picture), or the site's -->
 <meta property="og:type" content="{{ og_type or 'website' }}" />
-<meta property="og:site_name" content="Mudun Lab" />
-<meta property="og:title" content="{{ title }}" />
-<meta property="og:description" content="{{ description or site.default_description }}" />
+<meta property="og:site_name" content="Mudun Lab" data-ar="مدن لاب" />
+<meta property="og:title" content="{{ title_en if article else title }}" data-ar="{{ (title_ar if article else ar_title) | plainArabic }}" />
+<meta property="og:description" content="{{ description or site.default_description }}" data-ar="{{ (ar_description or site.default_description_ar) | plainArabic }}" />
 <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
-<meta property="og:image" content="{{ site.url }}/uploads/site/og-image.png" />
+{% if article and cover -%}
+<meta property="og:image" content="{{ site.url }}{{ cover }}" data-crop />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Mudun Lab: urban research and fieldwork in Jordan" />
+<meta property="og:image:alt" content="{{ cover_alt or title_en }}" data-ar="{{ title_ar | plainArabic }}" />
+{%- elif share_picture -%}
+<meta property="og:image" content="{{ site.url }}{{ share_picture }}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="{{ title }}" data-ar="{{ ar_title | plainArabic }}" />
+{%- else -%}
+<meta property="og:image" content="{{ site.url }}/uploads/site/share-en.jpg" data-ar="{{ site.url }}/uploads/site/share-ar.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Mudun Lab: cities built for the people who live in them" data-ar="مدن لاب: مدن تبنى لمن يعيشون فيها" />
+{%- endif %}
 <meta property="og:locale" content="en_US" />
-<meta property="og:locale:alternate" content="ar_JO" />
-
-{% if og_type == "article" -%}
+{% if article -%}
 <meta property="article:published_time" content="{{ date | isoDay }}" />
 {%- for p in people %}{% if p.link %}
 <meta property="article:author" content="{{ p.link }}" />
 {%- endif %}{% endfor %}
-
 {% endif -%}
-<!-- Twitter/X card -->
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="{{ title }}" />
-<meta name="twitter:description" content="{{ description or site.default_description }}" />
-<meta name="twitter:image" content="{{ site.url }}/uploads/site/og-image.png" />
-<meta name="twitter:image:alt" content="Mudun Lab: urban research and fieldwork in Jordan" />
 
-<!-- Structured data: identity of the site (Organization + WebSite) -->
-<script type="application/ld+json">
+<!-- Who runs the site and what this page is, for search engines and AI tools -->
+{% for language in ["en", "ar"] -%}
+<script type="application/ld+json" data-only="{{ language }}">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -68,17 +83,32 @@
       "@id": "{{ site.url }}/#organization",
       "name": "Mudun Lab",
       "alternateName": ["مدن لاب", "Mudun", "مدن"],
-      "url": "{{ site.url }}",
-      "logo": "{{ site.url }}/uploads/site/icon-512.png",
+      "url": "{{ site.url }}/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "{{ site.url }}/uploads/site/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
       "email": "{{ site.email }}",
-      "description": "A research and awareness platform on how Jordan's cities are designed, starting with Amman. In Arabic and English.",
+      "description": "{% if language == 'ar' %}{{ site.default_description_ar }}{% else %}{{ site.default_description | safe }}{% endif %}",
       "foundingLocation": {
         "@type": "Place",
         "name": "Amman, Jordan"
       },
-      "areaServed": [
-        { "@type": "Country", "name": "Jordan" }
-      ],
+      "areaServed": {
+        "@type": "Country",
+        "name": "Jordan"
+      },
+      {%- if page.url == "/about/" and site.founder_linkedin %}
+      "founder": {
+        "@type": "Person",
+        "name": "{% if language == 'ar' %}أحمد الخوالدة{% else %}Ahmad Alkhawaldeh{% endif %}",
+        "url": "{{ site.founder_linkedin }}",
+        "sameAs": ["{{ site.founder_linkedin }}"]
+      },
+      {%- endif %}
+      "knowsAbout": ["Urban planning", "Public transport", "Bus rapid transit", "Street design", "Walkability", "Amman"],
       "sameAs": [
         {%- set links = [] -%}
         {%- if site.social.linkedin %}{% set links = (links.push(site.social.linkedin), links) %}{% endif -%}
@@ -90,23 +120,29 @@
     {
       "@type": "WebSite",
       "@id": "{{ site.url }}/#website",
-      "url": "{{ site.url }}",
+      "url": "{{ site.url }}/",
       "name": "Mudun Lab",
+      "alternateName": ["مدن لاب", "mudunlab.org"],
       "publisher": { "@id": "{{ site.url }}/#organization" },
       "inLanguage": ["en", "ar"]
     }
-    {%- if og_type == "article" -%}
-    ,
-    {{ { title_en: title_en, title_ar: title_ar, why_en: why_en, date: date, date_created: date_created, cover: cover, authors: authors, author_en: author_en, author_ar: author_ar, brief_en: brief_en, brief_ar: brief_ar, references: references, url: page.url } | articleData(site) | safe }}
+    {%- set trail = page.url | trailData(title_en or trail_en, title_ar or trail_ar, language) %}
+    {%- if trail %},
+    {{ trail | safe }}
+    {%- endif %}
+    {%- if article %},
+    {{ piece | articleData(site, language) | safe }}
     {%- endif %}
   ]
 }
 </script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+{% endfor %}
+<link rel="preload" as="font" type="font/woff2" href="/uploads/fonts/{% if page.url == "/" %}archivo-latin-800{% else %}archivo-latin-700{% endif %}-normal.woff2" crossorigin data-only="en">
+<link rel="preload" as="font" type="font/woff2" href="/uploads/fonts/ibm-plex-sans-latin-400-normal.woff2" crossorigin data-only="en">
+<link rel="preload" as="font" type="font/woff2" href="/uploads/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2" crossorigin data-only="ar">
+<link rel="preload" as="font" type="font/woff2" href="/uploads/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" crossorigin data-only="ar">
 <style>
+{% include "fonts.css" %}
 {% include "styles.css" %}
 </style>
 </head>
@@ -131,7 +167,7 @@
           <a class="nav-link" href="/contact/"   {% if "/contact/" in page.url %}aria-current="page"{% endif %} data-en="Contact" data-ar="تواصل"></a>
           <a class="btn btn-primary btn-sm join-btn" href="/join/" data-en="Join" data-ar="انضمّ"></a>
         </nav>
-        <button class="lang" id="langBtn">العربية</button>
+        <a class="lang" id="langBtn" href="/ar/">العربية</a>
         <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><span></span></button>
       </div>
     </div>
@@ -152,15 +188,16 @@
           <a class="btn btn-primary foot-cta" href="/join/" data-en="Become a member" data-ar="كن عضوًا"></a>
         </div>
         <div>
-          <h4 data-en="Explore" data-ar="تصفّح"></h4>
+          <h2 class="foot-h" data-en="Explore" data-ar="تصفّح"></h2>
           <a class="flink" href="/about/" data-en="About" data-ar="عن مدن"></a>
           <a class="flink" href="/research/" data-en="Research" data-ar="الأبحاث"></a>
           <a class="flink" href="/magazine/" data-en="Magazine" data-ar="المجلّة"></a>
           <a class="flink" href="/field/" data-en="Field" data-ar="الميدان"></a>
+          <a class="flink" href="/field/uj-mobility/#maps" data-en="Free bus maps" data-ar="خرائط باصات مجانية"></a>
           <a class="flink" href="/publish/" data-en="Publish your work" data-ar="انشُر عملك"></a>
         </div>
         <div>
-          <h4 data-en="Connect" data-ar="تواصل"></h4>
+          <h2 class="foot-h" data-en="Connect" data-ar="تواصل"></h2>
           <a class="flink" href="mailto:hello@mudunlab.org" data-en="Email us" data-ar="راسلنا"></a>
           <a class="flink" href="/contact/" data-en="Contact" data-ar="تواصل"></a>
           <div class="foot-social">
@@ -180,32 +217,42 @@
 <script>
 (function(){
   var htmlEl=document.documentElement, body=document.body;
-  var lang='en';
-  try{ var saved=localStorage.getItem('mudun-lang'); if(saved==='ar'||saved==='en') lang=saved; }catch(e){}
-  // A language asked for in the link (?lang=ar) wins, then leaves the address,
-  // so the language button keeps working normally after a reload.
-  var asked=(location.search.match(/[?&]lang=(ar|en)(?=&|$)/)||[])[1];
-  if(asked){
-    lang=asked;
-    try{
-      if(localStorage.getItem('mudun-lang')===asked){
-        var rest=location.search.replace(/([?&])lang=(?:ar|en)(?=&|$)/,'$1').replace(/\?&/,'?').replace(/&&/,'&').replace(/[?&]$/,'');
-        history.replaceState(null,'',location.pathname+rest+location.hash);
-      }
-    }catch(e){}
-  }
+  var lang=(htmlEl.lang==='ar')?'ar':'en';
 
+  // Writes the text of one language into the page. Most pages arrive already
+  // written; this is for the Publish and Join forms (see the button below).
   function applyLang(){
     htmlEl.lang=lang; htmlEl.dir=(lang==='ar')?'rtl':'ltr'; body.dataset.lang=lang;
     document.querySelectorAll('[data-en]').forEach(function(el){var v=el.getAttribute('data-'+lang); if(v!==null) el.textContent=v;});
     document.querySelectorAll('[data-en-ph]').forEach(function(el){var v=el.getAttribute('data-'+lang+'-ph'); if(v!==null) el.setAttribute('placeholder',v);});
-    var lb=document.getElementById('langBtn'); if(lb) lb.textContent=(lang==='en')?'العربية':'English';
   }
+  // The language button is a plain link to the same page in the other language.
+  // Only when someone has already typed something into a form does the page switch
+  // where it is instead, so nothing they wrote is lost.
   var langBtn=document.getElementById('langBtn');
-  if(langBtn) langBtn.addEventListener('click',function(){
-    lang=(lang==='en')?'ar':'en';
-    try{ localStorage.setItem('mudun-lang',lang); }catch(e){}
-    applyLang();
+  function hasTyped(){
+    return Array.prototype.some.call(document.querySelectorAll('main input, main textarea, main select'), function(f){
+      if(f.type==='hidden') return false;
+      if(f.type==='checkbox'||f.type==='radio') return f.checked;
+      return !!(f.value && f.value.trim());
+    });
+  }
+  if(langBtn) langBtn.addEventListener('click',function(e){
+    var to=(lang==='en')?'ar':'en', twin=htmlEl.getAttribute('data-twin');
+    try{ localStorage.setItem('mudun-lang',to); }catch(err){}
+    if(!twin || !hasTyped()) return;
+    e.preventDefault();
+    var here=location.pathname;
+    lang=to; applyLang();
+    try{ history.replaceState(null,'',twin+location.search+location.hash); }catch(err){}
+    htmlEl.setAttribute('data-twin',here);
+    langBtn.href=here; langBtn.lang=langBtn.hreflang=(to==='ar')?'en':'ar'; langBtn.dir=(to==='ar')?'ltr':'rtl';
+    langBtn.textContent=(to==='ar')?'English':'العربية';
+    document.querySelectorAll('header a[href^="/"], footer a[href^="/"]').forEach(function(a){
+      if(a===langBtn) return;
+      var p=a.getAttribute('href').replace(/^\/ar(?=\/)/,'');
+      a.setAttribute('href',(to==='ar')?'/ar'+p:p);
+    });
   });
 
   // expandable detail toggles (research/magazine cards + entry pages)

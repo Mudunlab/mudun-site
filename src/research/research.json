@@ -4,7 +4,9 @@
   "type": "research",
   "permalink": "/research/{{ page.fileSlug }}/",
   "eleventyComputed": {
-    "title": "{{ title_en | safe }} · Research · Mudun Lab",
+    "title": "{{ title_en | safe }} · Mudun Lab",
+    "ar_title": "{{ title_ar | safe }} · مدن لاب",
+    "ar_description": "{{ why_ar | safe }}",
     "description": "{{ why_en | safe }}",
     "og_type": "article"
   }

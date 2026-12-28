@@ -1,0 +1,15 @@
+{
+  // How Cloudflare serves the site (the Worker called "mudun-site").
+  // The build puts the finished site in _site/. An address that doesn't exist
+  // shows 404.html (or ar/404.html under /ar/).
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "mudun-site",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./_site",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

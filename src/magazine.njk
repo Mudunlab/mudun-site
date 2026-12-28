@@ -1,13 +1,15 @@
 ---
 layout: base.njk
-title: "Magazine · Mudun Lab"
-description: "Essays, opinion, and photography on cities in Jordan, the human, everyday side of urban life. Open to writers, photographers, and researchers."
+title: "Magazine: stories about Jordan's cities · Mudun Lab"
+ar_title: "حكاياتٌ عن المدينة · مجلّة مدن لاب"
+ar_description: "مقالاتٌ وآراءٌ وصورٌ عن الحياة اليومية في مدن الأردن. أقصر من الأبحاث وأقرب إلى التجربة الشخصية، ومفتوحةٌ للمساهمين."
+description: "Essays, opinion and photography about everyday life in Jordan's cities. Shorter and more personal than the research, and open to contributors."
 ---
 {% import "entry-card.njk" as cardlib %}
   <section class="view active" id="view-magazine">
     <div class="wrap">
       <div class="sec-head">
-        <h2 data-en="Stories about the city" data-ar="حكاياتٌ عن المدينة"></h2>
+        <h1 data-en="Stories about the city" data-ar="حكاياتٌ عن المدينة"></h1>
         <p class="lede" style="margin-top:1rem"
            data-en="Essays, opinion and photography about everyday life in Jordan's cities. Shorter and more personal than the research, and open to contributors."
            data-ar="مقالاتٌ وآراءٌ وصورٌ عن الحياة اليومية في مدن الأردن. أقصر من الأبحاث وأقرب إلى التجربة الشخصية، ومفتوحةٌ للمساهمين."></p>
@@ -24,7 +26,7 @@ description: "Essays, opinion, and photography on cities in Jordan, the human, e
       {% endif %}
 
       <div class="entries">
-{% for entry in collections.magazine %}{{ cardlib.card(entry, "magazine", categories) }}{% endfor %}
+{% for entry in collections.magazine %}{{ cardlib.card(entry, "magazine", categories, "h2") }}{% endfor %}
       </div>
 
       <p style="margin-top:26px;color:var(--asphalt-soft);max-width:60ch"

@@ -2,6 +2,7 @@
 layout: base.njk
 ---
 {% from "person.njk" import person %}
+{% import "entry-card.njk" as cardlib %}
 <section class="view active">
   <div class="wrap" style="max-width:820px">
 
@@ -16,7 +17,7 @@ layout: base.njk
       {% if status == "preparation" %}<span class="tag soft" data-en="In preparation" data-ar="قيد الإعداد"></span>{% endif %}
     </div>
 
-    <h2 style="font-size:clamp(1.8rem,3.6vw,2.7rem)"{% if ar_ready == false %} dir="auto"{% endif %} data-en="{{ title_en }}" data-ar="{{ title_ar }}"></h2>
+    <h1 style="font-size:clamp(1.8rem,3.6vw,2.7rem)"{% if ar_ready == false %} dir="auto"{% endif %} data-en="{{ title_en }}" data-ar="{{ title_ar }}"></h1>
     <p class="lede" style="margin-top:1rem"{% if ar_ready == false %} dir="auto"{% endif %} data-en="{{ why_en }}" data-ar="{{ why_ar }}"></p>
 
     {# ---- Who wrote it. Each name opens the page given for that person at /admin (LinkedIn). ---- #}
@@ -37,7 +38,7 @@ layout: base.njk
     </p>
 
     {% if cover and status != "preparation" %}
-      <img src="{{ cover }}" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-top:clamp(20px,3vw,30px)">
+      <img src="{{ cover }}" alt="{{ cover_alt }}" data-ar-alt="{% if ar_ready != false %}{{ title_ar }}{% endif %}" fetchpriority="high" data-place="article" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-top:clamp(20px,3vw,30px)">
       {% if cover_credit %}<p class="photo-source"><bdi>{{ cover_credit }}</bdi></p>{% endif %}
     {% endif %}
 
@@ -58,18 +59,18 @@ layout: base.njk
          short note and that text in its own direction, never an empty page. #}
       <div style="margin-top:clamp(28px,4vw,40px)">
         {% if type == 'research' %}
-        <h3 class="sub-label" data-en="The brief" data-ar="الملخّص"></h3>
+        <h2 class="sub-label" data-en="The brief" data-ar="الملخّص"></h2>
         {% endif %}
 
         {% if brief_ar and not brief_en %}
         <p class="ar-pending" data-only="en" dir="ltr">{% if type == 'research' %}The English summary of this study is being prepared. Until it is published, this is the Arabic version.{% else %}The English text of this article is being prepared. Until it is published, this is the Arabic version.{% endif %}</p>
-        <div class="prose" dir="rtl" lang="ar">{{ brief_ar | markdownify | safe }}</div>
+        <div class="prose" dir="rtl" lang="ar">{{ brief_ar | markdownify(3 if type == 'research' else 2) | safe }}</div>
         {% elif brief_ar %}
-        <div class="prose" data-only="en">{{ brief_en | markdownify | safe }}</div>
-        <div class="prose" data-only="ar" dir="rtl">{{ brief_ar | markdownify | safe }}</div>
+        <div class="prose" data-only="en">{{ brief_en | markdownify(3 if type == 'research' else 2) | safe }}</div>
+        <div class="prose" data-only="ar" dir="rtl">{{ brief_ar | markdownify(3 if type == 'research' else 2) | safe }}</div>
         {% else %}
         <p class="ar-pending" data-only="ar" dir="rtl">{% if type == 'research' %}الملخّص العربي لهذه الدراسة قيد الإعداد. إلى حين نشره، هذه النسخة الإنجليزية.{% else %}النصّ العربي لهذا المقال قيد الإعداد. إلى حين نشره، هذه النسخة الإنجليزية.{% endif %}</p>
-        <div class="prose" dir="ltr" lang="en">{{ brief_en | markdownify | safe }}</div>
+        <div class="prose" dir="ltr" lang="en">{{ brief_en | markdownify(3 if type == 'research' else 2) | safe }}</div>
         {% endif %}
       </div>
 
@@ -83,7 +84,7 @@ layout: base.njk
 
       {# ---- Research-only: what the study examines ---- #}
       {% if type == "research" and examines_en and examines_en.length %}
-        <h3 class="sub-label" style="margin-top:22px" data-en="What this study examines" data-ar="ما الذي تتناوله الدراسة"></h3>
+        <h2 class="sub-label" style="margin-top:22px" data-en="What this study examines" data-ar="ما الذي تتناوله الدراسة"></h2>
         {% if examines_ar and examines_ar.length %}
         <ul style="margin:0 0 18px;padding-inline-start:1.1em;color:var(--asphalt-soft)">
           {% for i in range(0, examines_en.length) %}
@@ -96,7 +97,7 @@ layout: base.njk
         </ul>
         {% endif %}
       {% elif type == "research" and examines_ar and examines_ar.length %}
-        <h3 class="sub-label" style="margin-top:22px" data-en="What this study examines" data-ar="ما الذي تتناوله الدراسة"></h3>
+        <h2 class="sub-label" style="margin-top:22px" data-en="What this study examines" data-ar="ما الذي تتناوله الدراسة"></h2>
         <ul dir="rtl" lang="ar" style="margin:0 0 18px;padding-inline-start:1.1em;color:var(--asphalt-soft);text-align:right;font-family:'IBM Plex Sans Arabic',sans-serif">
           {% for item in examines_ar %}<li style="margin-bottom:6px">{{ item | listText }}</li>{% endfor %}
         </ul>
@@ -104,7 +105,7 @@ layout: base.njk
 
       {# ---- Presentation slides (self-hosted, bilingual) ---- #}
       {% if type == "research" and (slides_en.length or slides_ar.length) %}
-        <h3 class="sub-label" style="margin-top:28px" data-en="Presentation" data-ar="العرض التقديمي"></h3>
+        <h2 class="sub-label" style="margin-top:28px" data-en="Presentation" data-ar="العرض التقديمي"></h2>
 
         {% if slides_en.length %}
         <div {% if slides_ar.length %}data-only="en"{% else %}dir="ltr"{% endif %}>
@@ -143,7 +144,7 @@ layout: base.njk
       {# ---- Layer 2: the full study PDF ---- #}
       {% if type == "research" and (pdf or not findings) %}
         <div style="margin-top:clamp(28px,4vw,40px);padding-top:clamp(20px,3vw,28px);border-top:1px solid var(--sand-line)">
-        <h3 class="sub-label" data-en="Full study" data-ar="الدراسة الكاملة"></h3>
+        <h2 class="sub-label" data-en="Full study" data-ar="الدراسة الكاملة"></h2>
         {% if pdf %}
           <div class="pdf-actions">
             <a class="btn btn-primary" href="{{ pdf }}" download>
@@ -162,7 +163,7 @@ layout: base.njk
       {# ---- References: a numbered list, only when filled in ---- #}
       {% if references and references.length %}
         <div class="end-block">
-          <h3 class="sub-label" data-en="References" data-ar="المراجع"></h3>
+          <h2 class="sub-label" data-en="References" data-ar="المراجع"></h2>
           <ol class="reference-list">
             {% for r in references %}{% set link = r.link | cleanLink %}<li dir="auto">{{ r.text }}{% if link %} <a href="{{ link }}" target="_blank" rel="noopener" data-en="Link" data-ar="الرابط"></a>{% endif %}</li>
             {% endfor %}
@@ -175,7 +176,7 @@ layout: base.njk
       {% for p in people %}{% if p.about_en %}{% set introduced = (introduced.push(p), introduced) %}{% endif %}{% endfor %}
       {% if introduced.length %}
         <div class="end-block">
-          <h3 class="sub-label" data-en="{% if introduced.length == 1 %}About the author{% else %}About the authors{% endif %}" data-ar="{% if type == 'research' %}إعداد{% else %}بقلم{% endif %}"></h3>
+          <h2 class="sub-label" data-en="{% if introduced.length == 1 %}About the author{% else %}About the authors{% endif %}" data-ar="{% if type == 'research' %}إعداد{% else %}بقلم{% endif %}"></h2>
           {% for p in introduced %}
           <p class="about-author">{{ person(p) }}<br><span dir="auto" data-en="{{ p.about_en }}" data-ar="{{ p.about_ar }}"></span></p>
           {% endfor %}
@@ -184,6 +185,19 @@ layout: base.njk
 
     {% endif %}
     </div>
+
+    {# ---- Two more pieces, newest first, so a reader who came from Google can go on ---- #}
+    {% set others = [] %}
+    {% for e in collections.research %}{% if e.url != page.url and e.data.status != "preparation" %}{% set others = (others.push({entry: e, type: "research"}), others) %}{% endif %}{% endfor %}
+    {% for e in collections.magazine %}{% if e.url != page.url and e.data.status != "preparation" %}{% set others = (others.push({entry: e, type: "magazine"}), others) %}{% endif %}{% endfor %}
+    {% if others.length %}
+    <div class="more-pieces">
+      <h2 data-en="Latest research and writing" data-ar="أحدث الأبحاث والمقالات"></h2>
+      <div class="entries">
+{% for item in others | sort(true, false, "entry.data.date") %}{% if loop.index <= 2 %}{{ cardlib.card(item.entry, item.type, categories) }}{% endif %}{% endfor %}
+      </div>
+    </div>
+    {% endif %}
 
   </div>
 </section>

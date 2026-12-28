@@ -29,8 +29,26 @@
   X-Robots-Tag: noindex, nofollow
   Cache-Control: public, max-age=60
 
-/uploads/site/*
-  Cache-Control: public, max-age=604800
-
 /uploads/*
   Cache-Control: public, max-age=2592000
+
+/uploads/site/*
+  ! Cache-Control
+  Cache-Control: public, max-age=604800
+
+/uploads/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/uploads/fonts/fonts.css
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
+/i/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/feed.xml
+  Content-Type: application/rss+xml; charset=utf-8
+
+https://mudun-site.ahmad-a-kawaldeh.workers.dev/*
+  X-Robots-Tag: noindex

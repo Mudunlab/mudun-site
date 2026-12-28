@@ -6,6 +6,8 @@ eleventyExcludeFromCollections: true
 
 > {{ site.default_description | safe }}
 
+Every page exists in English and in Arabic. The Arabic one has /ar/ after the domain, for example {{ site.url }}/ar/about/.
+
 ## Pages
 {% for path in ["/about/", "/research/", "/magazine/", "/field/", "/field/uj-mobility/", "/publish/", "/join/", "/contact/"] %}
 {%- for entry in collections.all %}{% if entry.url == path %}
@@ -14,10 +16,18 @@ eleventyExcludeFromCollections: true
 {%- endfor %}
 {% for section in [{ name: "Research", items: collections.research }, { name: "Magazine", items: collections.magazine }] %}
 ## {{ section.name }}
-{% for entry in section.items %}{% if entry.data.status != "preparation" %}
-- [{{ entry.data.title_en | safe }}]({{ site.url }}{{ entry.url }}): {{ entry.data.why_en | safe }} By {% for p in entry.data.authors | authorList(entry.data.author_en, entry.data.author_ar) %}{% if not loop.first %}, {% endif %}{{ p.en | safe }}{% if p.link %} ({{ p.link | safe }}){% endif %}{% endfor %}. Published {{ entry.data.date | formatDate("en") }}.
+{% for entry in section.items %}{% if entry.data.status != "preparation" %}{% set langs = entry.data | readyLanguages %}
+- [{{ entry.data.title_en | safe }}]({{ site.url }}{% if "en" not in langs %}/ar{% endif %}{{ entry.url }}): {{ entry.data.why_en | safe }} By {% for p in entry.data.authors | authorList(entry.data.author_en, entry.data.author_ar) %}{% if not loop.first %}, {% endif %}{{ p.en | safe }}{% if p.link %} ({{ p.link | safe }}){% endif %}{% endfor %}. Published {{ entry.data.date | formatDate("en") }}.
 {%- endif %}{% endfor %}
 {% endfor %}
+## Free bus maps
+
+{% for g in ujlines.groups %}{% for set in g.sets %}{% for l in set.lines %}
+- {{ l.code }}: {{ l.en }} ({{ l.ar }})
+{%- endfor %}{% endfor %}{% endfor %}
+
+Line data: Amman Vision, November 2026. Maps and stops: {{ site.url }}/field/uj-mobility/
+
 ## Citing
 
 Name the authors listed on the piece, with Mudun Lab as the publisher, and link to the piece itself.
