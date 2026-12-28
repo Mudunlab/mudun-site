@@ -36,12 +36,12 @@ layout: base.njk
       <span data-en=" · {{ datesEn }}" data-ar=" · {{ datesAr }}"></span>
     </p>
 
-    {% if findings and status != "preparation" %}{% include "findings/" + findings + "-top.njk" %}{% endif %}
-
-    {% if cover and status != "preparation" and not findings %}
+    {% if cover and status != "preparation" %}
       <img src="{{ cover }}" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-top:clamp(20px,3vw,30px)">
       {% if cover_credit %}<p class="photo-source"><bdi>{{ cover_credit }}</bdi></p>{% endif %}
     {% endif %}
+
+    {% if findings and status != "preparation" %}{% include "findings/" + findings + "-top.njk" %}{% endif %}
 
     {% if status == "preparation" %}
       <div class="note" style="margin-top:clamp(30px,4vw,44px)">

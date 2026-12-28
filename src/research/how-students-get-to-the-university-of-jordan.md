@@ -10,7 +10,8 @@ author_en: Mudun Lab with Mobility with Confidence
 author_ar: مدن لاب مع تنقّل بثقة
 why_en: "102 people drew their trip to the University of Jordan on a map, nearly all of them students. The typical trip takes an hour, and a quarter of that hour is spent waiting."
 why_ar: "102 people drew their trip to the University of Jordan on a map, nearly all of them students. The typical trip takes an hour, and a quarter of that hour is spent waiting."
-cover: /uploads/research/uj-trips/cover.jpg
+cover: /uploads/research/uj-trips/booth-tracing-a-route.jpg
+cover_credit: "At the booth, 3 November 2026. Photo: Mobility with Confidence"
 ar_ready: false
 findings: uj-2026
 brief_en: |-
