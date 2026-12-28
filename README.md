@@ -101,8 +101,8 @@ Then open `http://localhost:8080`. To build the final site: `npm run build`
 (output lands in `_site/`). Cloudflare runs `npm run build` for you
 automatically on every change, so you normally never do this yourself.
 
-Only the `main` branch goes live. Any other branch gets a private preview address
-(the "Version command" in Cloudflare is `npx wrangler versions upload`).
+Only the `main` branch goes live. Any other branch gets its own preview address, which
+nothing links to (the "Version command" in Cloudflare is `npx wrangler versions upload`).
 
 ---
 
