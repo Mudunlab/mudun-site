@@ -6,7 +6,7 @@ eleventyExcludeFromCollections: true
 
 > {{ site.default_description | safe }}
 
-Every page exists in English and in Arabic. The Arabic one has /ar/ after the domain, for example {{ site.url }}/ar/about/.
+Every page has an English address and an Arabic one, with /ar/ after the domain, for example {{ site.url }}/ar/about/. Research and magazine pieces are in the language given at the end of each line.
 
 ## Pages
 {% for path in ["/about/", "/research/", "/magazine/", "/field/", "/field/uj-mobility/", "/publish/", "/join/", "/contact/"] %}
@@ -17,11 +17,10 @@ Every page exists in English and in Arabic. The Arabic one has /ar/ after the do
 {% for section in [{ name: "Research", items: collections.research }, { name: "Magazine", items: collections.magazine }] %}
 ## {{ section.name }}
 {% for entry in section.items %}{% if entry.data.status != "preparation" %}{% set langs = entry.data | readyLanguages %}
-- [{{ entry.data.title_en | safe }}]({{ site.url }}{% if "en" not in langs %}/ar{% endif %}{{ entry.url }}): {{ entry.data.why_en | safe }} By {% for p in entry.data.authors | authorList(entry.data.author_en, entry.data.author_ar) %}{% if not loop.first %}, {% endif %}{{ p.en | safe }}{% if p.link %} ({{ p.link | safe }}){% endif %}{% endfor %}. Published {{ entry.data.date | formatDate("en") }}.
+- [{{ entry.data.title_en | safe }}]({{ site.url }}{% if "en" not in langs %}/ar{% endif %}{{ entry.url }}): {{ entry.data.why_en | safe }} By {% for p in entry.data.authors | authorList(entry.data.author_en, entry.data.author_ar) %}{% if not loop.first %}, {% endif %}{{ p.en | safe }}{% if p.link %} ({{ p.link | safe }}){% endif %}{% endfor %}. Published {{ entry.data.date | formatDate("en") }}. {% if langs == "en ar" %}In English and Arabic{% elif langs == "ar" %}In Arabic{% else %}In English{% endif %}.
 {%- endif %}{% endfor %}
 {% endfor %}
 ## Free bus maps
-
 {% for g in ujlines.groups %}{% for set in g.sets %}{% for l in set.lines %}
 - {{ l.code }}: {{ l.en }} ({{ l.ar }})
 {%- endfor %}{% endfor %}{% endfor %}

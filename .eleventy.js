@@ -1,9 +1,11 @@
+const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 const cheerio = require("cheerio");
 const MarkdownIt = require("markdown-it");
 const { lightenPictures, sharePicture, describe } = require("./lib/images.js");
 const { makePage, readyLanguages, plainArabic, arabicAddress } = require("./lib/languages.js");
+const { noteChangedPages } = require("./lib/tell-search-engines.js");
 const site = require("./src/_data/site.json");
 const md = new MarkdownIt({ html: false, linkify: true });
 
@@ -111,10 +113,10 @@ function groupConsecutiveImages(html, photos, level) {
       $(run[0]).replaceWith(`<figure>${$.html($(run[0]).children("img"))}${sourceLine("figcaption", sources[0])}</figure>`);
     }
     if (run.length >= 2) {
-      const galleryId = "gallery-" + Math.random().toString(36).slice(2, 9);
       const imgsHtml = run
         .map((node) => $.html($(node).children("img")))
         .join("");
+      const galleryId = "gallery-" + crypto.createHash("md5").update(html + i).digest("hex").slice(0, 7);
       const countLabelEn = `${run.length} photos. Swipe or use the arrows.`;
       const countLabelAr = `${run.length} صور. مرّر أو استخدم الأسهم.`;
       const galleryHtml = `<p class="photo-count" data-en="${countLabelEn}" data-ar="${countLabelAr}"></p><div class="slide-viewer" id="${galleryId}">${imgsHtml}</div><div class="slide-nav"><button type="button" aria-label="Previous photo" onclick="document.getElementById('${galleryId}').scrollBy({left:-320,behavior:'smooth'})">‹</button><button type="button" aria-label="Next photo" onclick="document.getElementById('${galleryId}').scrollBy({left:320,behavior:'smooth'})">›</button></div>`;
@@ -368,12 +370,13 @@ module.exports = function (eleventyConfig) {
     arabicPages.set(path.join(output, "ar", inside), await finish(makePage(content, this.page.url, "ar", site), output));
     return finish(makePage(content, this.page.url, "en", site), output);
   });
-  eleventyConfig.on("eleventy.after", () => {
+  eleventyConfig.on("eleventy.after", async ({ directories }) => {
     for (const [file, html] of arabicPages) {
       fs.mkdirSync(path.dirname(file), { recursive: true });
       fs.writeFileSync(file, html);
     }
     console.log(`[languages] ${arabicPages.size} Arabic pages written`);
+    await noteChangedPages(directories.output);
   });
 
   return {

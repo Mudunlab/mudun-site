@@ -80,6 +80,7 @@ Outside src/:
 ```
 lib/languages.js ..... Makes the English and the Arabic version of every page
 lib/images.js ........ Makes light copies of photos, and link pictures
+lib/tell-search-engines.js  Tells Bing which pages are new or changed
 wrangler.jsonc ....... How Cloudflare serves the site
 ```
 
@@ -99,6 +100,9 @@ npm start
 Then open `http://localhost:8080`. To build the final site: `npm run build`
 (output lands in `_site/`). Cloudflare runs `npm run build` for you
 automatically on every change, so you normally never do this yourself.
+
+Only the `main` branch goes live. Any other branch gets a private preview address
+(the "Version command" in Cloudflare is `npx wrangler versions upload`).
 
 ---
 
@@ -123,6 +127,11 @@ automatically on every change, so you normally never do this yourself.
   tabs and phone home screens.
 - `src/sitemap.njk` and `src/robots.txt` — tell Google what pages exist. These
   are automatic; you never need to touch them.
+- **Bing** is told about new and changed pages after every publish. DuckDuckGo and
+  Microsoft's Copilot work from its list. This is the second half of the "Deploy
+  command" in Cloudflare (Workers & Pages, mudun-site, Settings, Build):
+  `npx wrangler deploy && (node lib/tell-search-engines.js || true)`. It never stops a
+  publish. Google does not take these notices; it reads the sitemap.
 - **AI tools are allowed in** (Ahmad's choice, 28 December 2026). That is set in the
   Cloudflare dashboard under Security, Settings, "AI Crawler and Agent access
   policies", with "Bot Preference Sync" off so Cloudflare adds nothing to robots.txt.

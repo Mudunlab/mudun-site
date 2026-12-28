@@ -4,7 +4,7 @@ eleventyExcludeFromCollections: true
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-{%- for entry in collections.all %}
+{%- for entry in collections.all | sort(false, true, "url") %}
 {%- set piece = entry.data.type == "research" or entry.data.type == "magazine" %}
 {%- if "/admin/" not in entry.url and entry.data.status != "preparation" %}
 {%- set langs = entry.data | readyLanguages %}
