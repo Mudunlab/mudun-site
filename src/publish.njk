@@ -50,24 +50,24 @@ description: "Research studies, essays, opinion, photography. If it's about citi
         <form id="publishForm" action="https://formspree.io/f/xqevoaew" method="POST" novalidate hidden>
           <input type="hidden" name="type" id="p-type-hidden">
 
-          <div class="field"><label for="p-title-en" data-en="Title (English)" data-ar="العنوان (بالإنجليزية)"></label><input id="p-title-en" type="text" name="title_en" data-en-ph="The title of your work" data-ar-ph="عنوان عملك"></div>
-          <div class="field"><label for="p-title-ar" data-en="Title (Arabic)" data-ar="العنوان (بالعربية)"></label><input id="p-title-ar" type="text" name="title_ar" data-en-ph="العنوان بالعربية" data-ar-ph="العنوان بالعربية"></div>
+          <div class="field"><label for="p-title-en" data-en="Title (English)" data-ar="العنوان (بالإنجليزية، اختياري)"></label><input id="p-title-en" type="text" name="title_en" data-en-ph="The title of your work" data-ar-ph="العنوان نفسه، بالإنجليزية"></div>
+          <div class="field" data-ar-first><label for="p-title-ar" data-en="Title (Arabic, optional)" data-ar="العنوان (بالعربية)"></label><input id="p-title-ar" type="text" name="title_ar" data-en-ph="العنوان بالعربية" data-ar-ph="عنوان عملك"></div>
 
           <div data-fields-for="research" hidden>
-            <div class="field"><label for="p-brief-en" data-en="Brief: why it matters (English)" data-ar="الملخّص: لماذا يهمّ (بالإنجليزية)"></label><textarea id="p-brief-en" name="brief_en" data-en-ph="Why it matters, and the key points, in words anyone can follow." data-ar-ph="لماذا يهمّ، والنقاط الأساسية، بكلماتٍ يفهمها الجميع."></textarea></div>
-            <div class="field"><label for="p-brief-ar" data-en="Brief: why it matters (Arabic)" data-ar="الملخّص: لماذا يهمّ (بالعربية)"></label><textarea id="p-brief-ar" name="brief_ar" data-en-ph="الملخّص نفسه، بالعربية." data-ar-ph="الملخّص نفسه، بالعربية."></textarea></div>
-            <div class="field"><label for="p-pdf-link" data-en="Link to the full study (PDF)" data-ar="رابط الدراسة الكاملة (PDF)"></label><input id="p-pdf-link" type="url" name="pdf_link" data-en-ph="Google Drive, Dropbox, etc. Set it to 'anyone with the link can view'" data-ar-ph="جوجل درايف أو دروبوكس. اجعل الإعداد 'يمكن لأي شخص لديه الرابط المشاهدة'"></div>
+            <div class="field"><label for="p-brief-en" data-en="Brief: why it matters (English)" data-ar="الملخّص: لماذا يهمّ (بالإنجليزية، اختياري)"></label><textarea id="p-brief-en" name="brief_en" data-en-ph="Why it matters, and the key points, in words anyone can follow." data-ar-ph="الملخّص نفسه، بالإنجليزية."></textarea></div>
+            <div class="field" data-ar-first><label for="p-brief-ar" data-en="Brief: why it matters (Arabic, optional)" data-ar="الملخّص: لماذا يهمّ (بالعربية)"></label><textarea id="p-brief-ar" name="brief_ar" data-en-ph="الملخّص نفسه، بالعربية." data-ar-ph="لماذا يهمّ، والنقاط الأساسية، بكلماتٍ يفهمها الجميع."></textarea></div>
+            <div class="field"><label for="p-pdf-link" data-en="Link to the full study (PDF)" data-ar="رابط الدراسة الكاملة (PDF)"></label><p class="privacy" style="margin:0 0 8px" data-en="Set the file so that anyone with the link can view it." data-ar="اجعل الملف متاحًا لأيّ شخص لديه الرابط."></p><input id="p-pdf-link" type="url" name="pdf_link" data-en-ph="Google Drive, Dropbox, etc." data-ar-ph="جوجل درايف أو دروبوكس"></div>
             <div class="field"><label for="p-slides-link" data-en="Link to presentation slides (optional)" data-ar="رابط شرائح العرض التقديمي (اختياري)"></label><input id="p-slides-link" type="url" name="slides_link" data-en-ph="If you have a slide deck" data-ar-ph="إن كان لديك عرض تقديمي"></div>
           </div>
 
           <div data-fields-for="magazine" hidden>
             <div class="field">
-              <label for="p-piece-en" data-en="Your piece (English)" data-ar="مادّتك (بالإنجليزية)"></label>
-              <p class="privacy" style="margin:0 0 8px" data-en="Want a photo somewhere? Note it on its own line, like [Photo: the market at dusk]. Want something bold? Put ** around it, like **this**." data-ar="تريد صورة في مكانٍ ما؟ اكتب ذلك في سطرٍ منفصل، مثل [صورة: السوق عند الغروب]. تريد نصًّا عريضًا؟ ضع ** حوله، مثل **هذا**."></p>
-              <textarea id="p-piece-en" name="piece_en" style="min-height:200px" data-en-ph="Write the full piece here, in English." data-ar-ph="اكتب المادّة كاملةً هنا، بالإنجليزية."></textarea>
+              <label for="p-piece-en" data-en="Your piece (English)" data-ar="مادّتك (بالإنجليزية، اختياري)"></label>
+              <p class="privacy" style="margin:0 0 8px" data-only="en">Want a photo somewhere? Note it on its own line, like [Photo: the market at dusk]. Want something bold? Put ** around it, like **this**.</p>
+              <textarea id="p-piece-en" name="piece_en" style="min-height:200px" data-en-ph="Write the full piece here, in English." data-ar-ph="المادّة نفسها، بالإنجليزية."></textarea>
             </div>
-            <div class="field"><label for="p-piece-ar" data-en="Your piece (Arabic)" data-ar="مادّتك (بالعربية)"></label><textarea id="p-piece-ar" name="piece_ar" style="min-height:200px" data-en-ph="Write the full piece here, in Arabic." data-ar-ph="اكتب المادّة كاملةً هنا، بالعربية."></textarea></div>
-            <div class="field"><label for="p-doc-link" data-en="Link to your original document (optional)" data-ar="رابط مستندك الأصلي (اختياري)"></label><input id="p-doc-link" type="url" name="doc_link" data-en-ph="If you wrote this somewhere else and like how it looks (Google Docs, Notion, etc.), share the link" data-ar-ph="إن كنت قد كتبته في مكانٍ آخر ويعجبك شكله هناك (جوجل دوكس أو غيره)، شارك الرابط"></div>
+            <div class="field" data-ar-first><label for="p-piece-ar" data-en="Your piece (Arabic, optional)" data-ar="مادّتك (بالعربية)"></label><p class="privacy" style="margin:0 0 8px" data-only="ar">تريد صورة في مكانٍ ما؟ اكتب ذلك في سطرٍ منفصل، مثل [صورة: السوق عند الغروب]. تريد نصًّا عريضًا؟ ضع ** حوله، مثل **هذا**.</p><textarea id="p-piece-ar" name="piece_ar" style="min-height:200px" data-en-ph="Write the full piece here, in Arabic." data-ar-ph="اكتب المادّة كاملةً هنا، بالعربية."></textarea></div>
+            <div class="field"><label for="p-doc-link" data-en="Link to your original document (optional)" data-ar="رابط مستندك الأصلي (اختياري)"></label><input id="p-doc-link" type="url" name="doc_link" data-en-ph="Google Docs, Notion, etc." data-ar-ph="جوجل دوكس أو غيره"></div>
             <div class="field"><label for="p-photos-link" data-en="Link to photos, if any (optional)" data-ar="رابط الصور، إن وُجدت (اختياري)"></label><input id="p-photos-link" type="url" name="photos_link" data-en-ph="Google Drive, Dropbox, etc." data-ar-ph="جوجل درايف أو دروبوكس"></div>
           </div>
 

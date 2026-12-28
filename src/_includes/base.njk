@@ -8,13 +8,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <script>
 // Every page has an English address (/about/) and an Arabic one (/ar/about/).
-// Someone who chose Arabic on an earlier visit is taken to the Arabic one, and
-// ?lang=ar or ?lang=en at the end of a link opens that language.
+// Someone who chose Arabic on an earlier visit is taken to the Arabic one. So is a
+// first visit to the front page from a phone or computer set to Arabic. ?lang=ar or
+// ?lang=en at the end of a link opens that language.
 (function(){
   var h=document.documentElement, twin=h.getAttribute('data-twin'), here=h.lang, saved,
       asked=(location.search.match(/[?&]lang=(ar|en)(?=&|$)/)||[])[1];
   try{ if(asked) localStorage.setItem('mudun-lang',asked); saved=localStorage.getItem('mudun-lang'); }catch(e){}
-  var want=asked||(here==='en'&&saved==='ar'?'ar':here);
+  var first=!saved&&location.pathname==='/'&&/^ar\b/i.test(navigator.language||'');
+  var want=asked||(here==='en'&&(saved==='ar'||first)?'ar':here);
   var rest=location.search.replace(/([?&])lang=(?:ar|en)(?=&|$)/,'$1').replace(/\?&/,'?').replace(/&&/,'&').replace(/[?&]$/,'')+location.hash;
   if(twin&&want!==here){ h.style.visibility='hidden'; setTimeout(function(){h.style.visibility='';},2500); location.replace(twin+rest); }
   else if(asked){ try{ history.replaceState(null,'',location.pathname+rest); }catch(e){} }

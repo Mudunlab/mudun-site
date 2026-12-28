@@ -103,7 +103,9 @@ Then open `http://localhost:8080`. To build the final site: `npm run build`
 automatically on every change, so you normally never do this yourself.
 
 Only the `main` branch goes live. Any other branch gets its own preview address, which
-nothing links to (the "Version command" in Cloudflare is `npx wrangler versions upload`).
+nothing links to and Google does not list: the branch's name, then
+`-mudun-site.ahmad-a-kawaldeh.workers.dev` (the "Version command" in Cloudflare is
+`npx wrangler versions upload`).
 
 ---
 
@@ -154,7 +156,8 @@ at formspree.io — the two forms are named "Mudun — Join" and "Mudun — Publ
   and the surveys are in Jordanian dialect, on purpose.
 - **Language:** every page has two addresses, `/about/` in English and `/ar/about/`
   in Arabic, made from the same file. The button in the header goes from one to the
-  other and remembers the choice. Links ending in `?lang=ar` still work.
+  other and remembers the choice. A first visit to the front page from a phone set to
+  Arabic opens in Arabic. Links ending in `?lang=ar` still work.
 - **Big files** (video, large datasets): link them from Google Drive or YouTube
   rather than uploading them here.
 - **The forms** (Join, Publish) submit to Formspree and arrive at hello@mudunlab.org.
