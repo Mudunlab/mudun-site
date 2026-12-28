@@ -11,6 +11,7 @@
   .fx-kpi{background:var(--limestone);border-radius:12px;padding:16px 16px 15px}
   .fx-kpi b{display:block;font-family:var(--font-display);font-weight:800;font-size:clamp(1.9rem,4.4vw,2.5rem);line-height:1;letter-spacing:-.02em;color:var(--asphalt)}
   .fx-kpi b small{font-size:.44em;font-weight:700;letter-spacing:0;margin-inline-start:.2em}
+  html[lang="ar"] .fx-kpi b{line-height:1.12;white-space:nowrap}
   .fx-kpi span{display:block;margin-top:.55rem;font-size:.9rem;line-height:1.35;color:var(--asphalt-soft)}
   .fx-kpi.hero{background:var(--asphalt)}
   .fx-kpi.hero b{color:#fff}
@@ -76,19 +77,19 @@
   }
 </style>
 
-<div class="fx" dir="ltr" lang="en">
+<div class="fx"{% if ar_ready == false or not brief_ar %} dir="ltr" lang="en"{% endif %}>
   <div class="fx-partners">
-    <span class="fx-k" data-en="In partnership with"></span>
+    <span class="fx-k" data-en="In partnership with" data-ar="بالشراكة مع"></span>
     <div class="fx-logos">
-      <img src="/uj/logo-mwc.png" alt="Mobility with Confidence" width="520" height="149" style="height:30px">
-      <img src="/uploads/field/uj/vision-city-bus-logo.png" alt="Amman Vision" width="360" height="168" style="height:40px">
-      <img src="/uploads/field/uj/university-of-jordan-logo.png" alt="The University of Jordan" width="213" height="75" style="height:36px">
+      <img src="/uj/logo-mwc.png" alt="Mobility with Confidence" data-ar-alt="تنقّل بثقة" width="520" height="149" style="height:30px">
+      <img src="/uploads/field/uj/vision-city-bus-logo.png" alt="Amman Vision" data-ar-alt="رؤية عمّان" width="360" height="168" style="height:40px">
+      <img data-only="en" src="/uploads/field/uj/university-of-jordan-logo.png" alt="The University of Jordan" width="213" height="75" style="height:36px"><img data-only="ar" src="/uploads/field/uj/university-of-jordan-logo-ar.png" alt="الجامعة الأردنية" style="height:36px">
     </div>
   </div>
   <div class="fx-kpis">
-    <div class="fx-kpi hero"><b>60<small data-en="min"></small></b><span data-en="the typical trip to campus, door to door"></span></div>
-    <div class="fx-kpi"><b>15<small data-en="min"></small></b><span data-en="the typical wait for a bus"></span></div>
-    <div class="fx-kpi"><b data-en="4 in 5"></b><span data-en="stand the whole way"></span></div>
-    <div class="fx-kpi"><b data-en="5 in 6"></b><span data-en="use the Amman Bus app"></span></div>
+    <div class="fx-kpi hero"><b>60<small data-en="min" data-ar="دقيقة"></small></b><span data-en="the typical trip to campus, door to door" data-ar="الرحلة المعتادة، من باب البيت إلى باب القاعة"></span></div>
+    <div class="fx-kpi"><b>15<small data-en="min" data-ar="دقيقة"></small></b><span data-en="the typical wait for a bus" data-ar="الانتظار المعتاد للباص"></span></div>
+    <div class="fx-kpi"><b data-only="en">4 in 5</b><b data-only="ar">4<small>من</small> 5</b><span data-en="stand the whole way" data-ar="يقفون طول الطريق"></span></div>
+    <div class="fx-kpi"><b data-only="en">5 in 6</b><b data-only="ar">5<small>من</small> 6</b><span data-en="use the Amman Bus app" data-ar="يستخدمون تطبيق Amman Bus"></span></div>
   </div>
 </div>

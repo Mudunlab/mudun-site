@@ -20,7 +20,7 @@ ar_description: "كلّ ما يساعد على فهم كيف تعمل مدينة
       {% set used = [] %}
       {% for e in collections.research %}{% if e.data.category not in used %}{% set used = (used.push(e.data.category), used) %}{% endif %}{% endfor %}
       {% if used.length > 1 %}
-      <div class="filters" data-filter-group aria-label="Categories">
+      <div class="filters" data-filter-group aria-label="Categories" data-ar-label="التصنيفات">
         <button class="chip active" data-filter="all" data-en="All" data-ar="الكل"></button>
         {% for key, c in categories.research %}{% if key in used %}<button class="chip" data-filter="{{ key }}" data-en="{{ c.en }}" data-ar="{{ c.ar }}"></button>{% endif %}{% endfor %}
       </div>

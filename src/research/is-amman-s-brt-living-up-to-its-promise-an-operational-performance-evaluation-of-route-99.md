@@ -45,6 +45,7 @@ examines_en:
 examines_ar: []
 cover: /uploads/route99-cover-photo.jpg
 cover_alt: "Amman BRT buses lined up at a junction below a hillside of apartment buildings"
+cover_alt_ar: "حافلات الباص السريع مصطفّة عند تقاطع في عمّان، وخلفها تلّة من العمارات السكنية"
 pdf: /uploads/amman-brt-route-99-operational-performance.pdf
 pdf_lang: en
 slides_en:

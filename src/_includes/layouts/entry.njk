@@ -38,8 +38,8 @@ layout: base.njk
     </p>
 
     {% if cover and status != "preparation" %}
-      <img src="{{ cover }}" alt="{{ cover_alt }}" data-ar-alt="{% if ar_ready != false %}{{ title_ar }}{% endif %}" fetchpriority="high" data-place="article" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-top:clamp(20px,3vw,30px)">
-      {% if cover_credit %}<p class="photo-source"><bdi>{{ cover_credit }}</bdi></p>{% endif %}
+      <img src="{{ cover }}" alt="{{ cover_alt }}" data-ar-alt="{% if ar_ready != false %}{{ cover_alt_ar or title_ar }}{% endif %}" fetchpriority="high" data-place="article" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-top:clamp(20px,3vw,30px)">
+      {% if cover_credit or cover_credit_ar %}<p class="photo-source"><bdi data-en="{{ cover_credit or cover_credit_ar }}" data-ar="{{ cover_credit_ar or cover_credit }}"></bdi></p>{% endif %}
     {% endif %}
 
     {% if findings and status != "preparation" %}{% include "findings/" + findings + "-top.njk" %}{% endif %}
@@ -110,12 +110,12 @@ layout: base.njk
         {% if slides_en.length %}
         <div {% if slides_ar.length %}data-only="en"{% else %}dir="ltr"{% endif %}>
           <div class="slide-viewer" id="slides-en">
-            {% for s in slides_en %}<img src="{{ s | slideUrl }}" alt="Slide {{ loop.index }} of {{ slides_en.length }}" loading="lazy">{% endfor %}
+            {% for s in slides_en %}<img src="{{ s | slideUrl }}" alt="Slide {{ loop.index }} of {{ slides_en.length }}" data-ar-alt="الشريحة {{ loop.index }} من {{ slides_en.length }}" loading="lazy">{% endfor %}
           </div>
           <div class="slide-nav">
             <button type="button" class="btn btn-ghost btn-sm" onclick="openLightbox('slides-en')" data-en="View full screen" data-ar="عرض بملء الشاشة" style="margin-inline-end:auto"></button>
-            <button type="button" aria-label="Previous slide" onclick="document.getElementById('slides-en').scrollBy({left:-320,behavior:'smooth'})">‹</button>
-            <button type="button" aria-label="Next slide" onclick="document.getElementById('slides-en').scrollBy({left:320,behavior:'smooth'})">›</button>
+            <button type="button" aria-label="Previous slide" data-ar-label="الشريحة السابقة" onclick="document.getElementById('slides-en').scrollBy({left:-320,behavior:'smooth'})">‹</button>
+            <button type="button" aria-label="Next slide" data-ar-label="الشريحة التالية" onclick="document.getElementById('slides-en').scrollBy({left:320,behavior:'smooth'})">›</button>
           </div>
         </div>
         {% endif %}
@@ -134,10 +134,10 @@ layout: base.njk
         {% endif %}
 
         <div id="lightbox" class="lightbox" onclick="if(event.target===this)closeLightbox()">
-          <button type="button" class="lightbox-close" aria-label="Close" onclick="closeLightbox()">✕</button>
-          <button type="button" class="lightbox-arrow lightbox-prev" aria-label="Previous" onclick="lightboxNav(-1)">‹</button>
+          <button type="button" class="lightbox-close" aria-label="Close" data-ar-label="إغلاق" onclick="closeLightbox()">✕</button>
+          <button type="button" class="lightbox-arrow lightbox-prev" aria-label="Previous" data-ar-label="السابق" onclick="lightboxNav(-1)">‹</button>
           <img id="lightbox-img" alt="">
-          <button type="button" class="lightbox-arrow lightbox-next" aria-label="Next" onclick="lightboxNav(1)">›</button>
+          <button type="button" class="lightbox-arrow lightbox-next" aria-label="Next" data-ar-label="التالي" onclick="lightboxNav(1)">›</button>
         </div>
       {% endif %}
 

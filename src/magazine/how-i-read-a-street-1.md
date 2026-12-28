@@ -131,6 +131,7 @@ brief_en: |-
 brief_ar: ''
 cover: /uploads/how-i-read-a-street-cover-photo.jpg
 cover_alt: "A man and schoolchildren walking past a street corner in Amman, with the city behind them"
+cover_alt_ar: "رجل وأطفال مدرسة يمشون عند زاوية شارع في عمّان، والمدينة خلفهم"
 topics:
   - tactical urbanism
   - streets

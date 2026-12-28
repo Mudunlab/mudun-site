@@ -36,7 +36,8 @@ source" for the cover. It shows as a small line under the photo.
 **Photos:** upload them as they are. The editor makes them lighter before saving, and
 the site then makes smaller copies for phones by itself. "What the cover photo shows"
 (and "Alt text" on a photo inside the text) is one plain line for people who cannot
-see the photo, and for Google Images.
+see the photo, and for Google Images. The cover has a second box for the same line in
+Arabic, and so does its source.
 
 ---
 
@@ -121,7 +122,8 @@ nothing links to (the "Version command" in Cloudflare is `npx wrangler versions 
   `ar_description` at the top of each page's file. Articles use their title and
   one-line summary.
 - **Arabic in Google:** an article's Arabic page is listed once its Arabic text is
-  filled in. Until then Google is pointed to the English one, and the other way round.
+  filled in. Until then Google is pointed to the English one, and the other way round,
+  and its card in the other language says which language the text is in.
 - `src/feed.njk` — writes `/feed.xml`, a news feed of the latest pieces.
 - `src/uploads/site/favicon.ico` and friends — the small icon shown in browser
   tabs and phone home screens.
@@ -147,6 +149,9 @@ at formspree.io — the two forms are named "Mudun — Join" and "Mudun — Publ
 
 ## Notes
 
+- **Arabic style:** digits are 0 to 9 everywhere, months are Jordan's (كانون الأول), and
+  the tanween sits before the alif (مجانًا). Pages are in standard Arabic; the bus map page
+  and the surveys are in Jordanian dialect, on purpose.
 - **Language:** every page has two addresses, `/about/` in English and `/ar/about/`
   in Arabic, made from the same file. The button in the header goes from one to the
   other and remembers the choice. Links ending in `?lang=ar` still work.

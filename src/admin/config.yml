@@ -102,7 +102,9 @@ collections:
       - { label: "What this study examines (Arabic)", name: "examines_ar", widget: "list", required: false }
       - { label: "Cover image", name: "cover", widget: "image", required: false, hint: "Optional. A real photo works best." }
       - { label: "What the cover photo shows", name: "cover_alt", widget: "string", required: false, hint: "Optional. One plain line, for people who cannot see the photo and for Google Images. For example ‘BRT buses lined up at a junction in Amman’." }
+      - { label: "What the cover photo shows (Arabic)", name: "cover_alt_ar", widget: "string", required: false }
       - { label: "Cover photo source", name: "cover_credit", widget: "string", required: false, hint: "Optional. Shown in small text under the cover, for example ‘Photo: Ahmad Alkhawaldeh’." }
+      - { label: "Cover photo source (Arabic)", name: "cover_credit_ar", widget: "string", required: false }
       - { label: "Full study (PDF)", name: "pdf", widget: "file", required: false, hint: "The complete study — Layer 2. Upload it exactly as received; nothing about it is edited." }
       - label: "Presentation slides (English)"
         name: "slides_en"
@@ -193,7 +195,9 @@ collections:
         hint: "نفس النص بالعربية. يمكنك لصق أو سحب الصور مباشرة بين الفقرات. ولإظهار مصدر الصورة تحتها، اكتبه في خانة Caption."
       - { label: "Cover image", name: "cover", widget: "image", required: false }
       - { label: "What the cover photo shows", name: "cover_alt", widget: "string", required: false, hint: "Optional. One plain line, for people who cannot see the photo and for Google Images. For example ‘BRT buses lined up at a junction in Amman’." }
+      - { label: "What the cover photo shows (Arabic)", name: "cover_alt_ar", widget: "string", required: false }
       - { label: "Cover photo source", name: "cover_credit", widget: "string", required: false, hint: "Optional. Shown in small text under the cover, for example ‘Photo: Ahmad Alkhawaldeh’." }
+      - { label: "Cover photo source (Arabic)", name: "cover_credit_ar", widget: "string", required: false }
       - label: "Tags"
         name: "topics"
         widget: "list"

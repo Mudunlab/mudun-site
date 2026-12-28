@@ -119,7 +119,9 @@ function groupConsecutiveImages(html, photos, level) {
       const galleryId = "gallery-" + crypto.createHash("md5").update(html + i).digest("hex").slice(0, 7);
       const countLabelEn = `${run.length} photos. Swipe or use the arrows.`;
       const countLabelAr = `${run.length} صور. مرّر أو استخدم الأسهم.`;
-      const galleryHtml = `<p class="photo-count" data-en="${countLabelEn}" data-ar="${countLabelAr}"></p><div class="slide-viewer" id="${galleryId}">${imgsHtml}</div><div class="slide-nav"><button type="button" aria-label="Previous photo" onclick="document.getElementById('${galleryId}').scrollBy({left:-320,behavior:'smooth'})">‹</button><button type="button" aria-label="Next photo" onclick="document.getElementById('${galleryId}').scrollBy({left:320,behavior:'smooth'})">›</button></div>`;
+      // In Arabic the first photo is on the right, so "next" moves to the left.
+      const move = (step) => `var g=document.getElementById('${galleryId}');g.scrollBy({left:${step}*(getComputedStyle(g).direction==='rtl'?-1:1),behavior:'smooth'})`;
+      const galleryHtml = `<p class="photo-count" data-en="${countLabelEn}" data-ar="${countLabelAr}"></p><div class="slide-viewer" id="${galleryId}">${imgsHtml}</div><div class="slide-nav"><button type="button" aria-label="Previous photo" data-ar-label="الصورة السابقة" onclick="${move(-320)}">‹</button><button type="button" aria-label="Next photo" data-ar-label="الصورة التالية" onclick="${move(320)}">›</button></div>`;
       $(run[0]).before(galleryHtml);
       if (sources.length) $(run[0]).before(sourceLine("p", sources.join(" · ")));
       run.forEach((node) => $(node).remove());
@@ -297,10 +299,11 @@ module.exports = function (eleventyConfig) {
     return item;
   });
 
-  // Formats a date correctly for either language, e.g. "July 11, 2026" or "١١ تموز ٢٠٢٦" (Jordan's month names)
+  // Formats a date correctly for either language, e.g. "July 11, 2026" or "11 تموز 2026"
+  // (Jordan's month names, and the digits 0 to 9 used everywhere in the Arabic text)
   eleventyConfig.addFilter("formatDate", function (date, lang) {
     if (!date) return "";
-    const locale = lang === "ar" ? "ar-JO" : "en";
+    const locale = lang === "ar" ? "ar-JO-u-nu-latn" : "en";
     return new Intl.DateTimeFormat(locale, {
       year: "numeric",
       month: "long",

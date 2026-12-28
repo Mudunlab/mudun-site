@@ -19,7 +19,7 @@ description: "Essays, opinion and photography about everyday life in Jordan's ci
       {% set used = [] %}
       {% for e in collections.magazine %}{% if e.data.category not in used %}{% set used = (used.push(e.data.category), used) %}{% endif %}{% endfor %}
       {% if used.length > 1 %}
-      <div class="filters" data-filter-group aria-label="Categories">
+      <div class="filters" data-filter-group aria-label="Categories" data-ar-label="التصنيفات">
         <button class="chip active" data-filter="all" data-en="All" data-ar="الكل"></button>
         {% for key, c in categories.magazine %}{% if key in used %}<button class="chip" data-filter="{{ key }}" data-en="{{ c.en }}" data-ar="{{ c.ar }}"></button>{% endif %}{% endfor %}
       </div>
