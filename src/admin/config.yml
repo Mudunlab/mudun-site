@@ -63,7 +63,7 @@ collections:
         options:
           - { label: "Published", value: "published" }
           - { label: "In preparation", value: "preparation" }
-      - { label: "Featured", name: "featured", widget: "boolean", default: false, hint: "Adds a ‘Featured’ tag." }
+      - { label: "Featured", name: "featured", widget: "boolean", default: false, hint: "Shows this piece large on the homepage. If several are on, the newest of them is used." }
       - { label: "Date published on Mudun Lab", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
       - { label: "Date originally produced (optional)", name: "date_created", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, required: false, hint: "Only fill this in if the work was actually made earlier — e.g. publishing an older 2023 study now. Leave blank if it was produced and published around the same time." }
       - label: "Authors"
@@ -105,6 +105,8 @@ collections:
       - { label: "What the cover photo shows (Arabic)", name: "cover_alt_ar", widget: "string", required: false }
       - { label: "Cover photo source", name: "cover_credit", widget: "string", required: false, hint: "Optional. Shown in small text under the cover, for example ‘Photo: Ahmad Alkhawaldeh’." }
       - { label: "Cover photo source (Arabic)", name: "cover_credit_ar", widget: "string", required: false }
+      - { label: "Photo for lists", name: "card_photo", widget: "image", required: false, hint: "Optional. Used on the homepage and in lists instead of the cover, for example a photo with notes on it." }
+      - { label: "Photo for lists (Arabic)", name: "card_photo_ar", widget: "image", required: false, hint: "Optional. The same photo with its notes in Arabic." }
       - { label: "Full study (PDF)", name: "pdf", widget: "file", required: false, hint: "The complete study — Layer 2. Upload it exactly as received; nothing about it is edited." }
       - label: "Presentation slides (English)"
         name: "slides_en"
@@ -158,7 +160,7 @@ collections:
         options:
           - { label: "Published", value: "published" }
           - { label: "In preparation", value: "preparation" }
-      - { label: "Featured", name: "featured", widget: "boolean", default: false }
+      - { label: "Featured", name: "featured", widget: "boolean", default: false, hint: "Shows this piece large on the homepage. If several are on, the newest of them is used." }
       - { label: "Date published on Mudun Lab", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
       - { label: "Date originally produced (optional)", name: "date_created", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, required: false, hint: "Only fill this in if the piece was actually made earlier. Leave blank if it was produced and published around the same time." }
       - label: "Authors"
@@ -198,6 +200,8 @@ collections:
       - { label: "What the cover photo shows (Arabic)", name: "cover_alt_ar", widget: "string", required: false }
       - { label: "Cover photo source", name: "cover_credit", widget: "string", required: false, hint: "Optional. Shown in small text under the cover, for example ‘Photo: Ahmad Alkhawaldeh’." }
       - { label: "Cover photo source (Arabic)", name: "cover_credit_ar", widget: "string", required: false }
+      - { label: "Photo for lists", name: "card_photo", widget: "image", required: false, hint: "Optional. Used on the homepage and in lists instead of the cover, for example a photo with notes on it." }
+      - { label: "Photo for lists (Arabic)", name: "card_photo_ar", widget: "image", required: false, hint: "Optional. The same photo with its notes in Arabic." }
       - label: "Tags"
         name: "topics"
         widget: "list"
