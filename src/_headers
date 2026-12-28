@@ -50,5 +50,8 @@
 /feed.xml
   Content-Type: application/rss+xml; charset=utf-8
 
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+
 https://mudun-site.ahmad-a-kawaldeh.workers.dev/*
   X-Robots-Tag: noindex
