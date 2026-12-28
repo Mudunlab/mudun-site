@@ -105,7 +105,7 @@ layout: base.njk
 
       {# ---- Presentation slides (self-hosted, bilingual) ---- #}
       {% if type == "research" and (slides_en.length or slides_ar.length) %}
-        <h2 class="sub-label" style="margin-top:28px" data-en="Presentation" data-ar="العرض التقديمي"></h2>
+        <h2 class="sub-label" style="margin-top:28px" data-en="Presentation{% if not slides_en.length %} (in Arabic){% endif %}" data-ar="العرض التقديمي{% if not slides_ar.length %} (بالإنجليزية){% endif %}"></h2>
 
         {% if slides_en.length %}
         <div {% if slides_ar.length %}data-only="en"{% else %}dir="ltr"{% endif %}>
@@ -148,7 +148,7 @@ layout: base.njk
         {% if pdf %}
           <div class="pdf-actions">
             <a class="btn btn-primary" href="{{ pdf }}" download>
-              <span data-en="Download full PDF" data-ar="تحميل الدراسة (PDF)"></span><span class="arrow">↓</span>
+              <span data-en="Download full PDF{% if pdf_lang == 'ar' %} (in Arabic){% endif %}" data-ar="تحميل الدراسة (PDF{% if pdf_lang == 'en' %}، بالإنجليزية{% endif %})"></span><span class="arrow">↓</span>
             </a>
             <a class="btn btn-ghost" href="{{ pdf }}" target="_blank" rel="noopener">
               <span data-en="View in browser" data-ar="عرض في المتصفح"></span>
