@@ -23,8 +23,9 @@ ar_description: "تدرس مدن لاب كيف تعمل المدن في الأر
         </div>
         {% include "home-mark.njk" %}
       </div>
-      <p class="wrap hero-credit" data-en="Bus lines in Amman, and downtown from above. Photo: Greater Amman Municipality"
+      {% if site.logo_photo %}<p class="wrap hero-credit" data-en="Bus lines in Amman, and downtown from above. Photo: Greater Amman Municipality"
          data-ar="خطوط الباص في عمّان، ووسط المدينة من الأعلى. تصوير: أمانة عمّان الكبرى"></p>
+      {% else %}<p class="wrap hero-credit" data-en="On the map: bus lines in Amman" data-ar="على الخريطة: خطوط الباص في عمّان"></p>{% endif %}
     </div>
 
     {# ---- Now in the field: the live project ---- #}

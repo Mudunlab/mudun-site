@@ -144,8 +144,8 @@
 <link rel="preload" as="font" type="font/woff2" href="/uploads/fonts/alexandria-arabic-800-normal.woff2" crossorigin data-only="ar">
 <link rel="preload" as="font" type="font/woff2" href="/uploads/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" crossorigin data-only="ar">
 {% if page.url == "/" %}<link rel="preload" as="image" type="image/svg+xml" href="/uploads/site/amman-roads.svg" fetchpriority="high">
-<link rel="preload" as="image" type="image/webp" href="/uploads/site/mark-photo.webp">
-{% endif %}<style>
+{% if site.logo_photo %}<link rel="preload" as="image" type="image/webp" href="{{ site.logo_photo }}">
+{% endif %}{% endif %}<style>
 {% include "fonts.css" %}
 {% include "styles.css" %}
 </style>
