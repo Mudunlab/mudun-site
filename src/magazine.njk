@@ -8,9 +8,9 @@ description: "Essays, opinion and photography about everyday life in Jordan's ci
 {% import "entry-card.njk" as cardlib %}
   <section class="view active" id="view-magazine">
     <div class="wrap">
-      <div class="page-head">
+      <div class="sec-head">
         <h1 data-en="Stories about the city" data-ar="حكاياتٌ عن المدينة"></h1>
-        <p class="lede"
+        <p class="lede" style="margin-top:1rem"
            data-en="Essays, opinion and photography about everyday life in Jordan's cities. Shorter and more personal than the research, and open to contributors."
            data-ar="مقالاتٌ وآراءٌ وصورٌ عن الحياة اليومية في مدن الأردن. أقصر من الأبحاث وأقرب إلى التجربة الشخصية، ومفتوحةٌ للمساهمين."></p>
       </div>
@@ -29,10 +29,9 @@ description: "Essays, opinion and photography about everyday life in Jordan's ci
 {% for entry in collections.magazine %}{{ cardlib.card(entry, "magazine", categories, "h2") }}{% endfor %}
       </div>
 
-      <div class="call">
-        <p data-en="Have a story, an essay, or photographs of the city? The magazine is open."
-           data-ar="ألديك حكاية أو مقال أو صورٌ للمدينة؟ المجلّة مفتوحة."></p>
-        <a class="btn btn-primary" href="/publish/" data-en="Contribute to the magazine" data-ar="شارك في المجلّة"></a>
-      </div>
+      <p style="margin-top:26px;color:var(--asphalt-soft);max-width:60ch"
+         data-en="Have a story, an essay, or photographs of the city? The magazine is open."
+         data-ar="ألديك حكاية أو مقال أو صورٌ للمدينة؟ المجلّة مفتوحة."></p>
+      <a class="btn btn-ghost" href="/publish/" style="margin-top:6px" data-en="Contribute to the magazine" data-ar="شارك في المجلّة"></a>
     </div>
   </section>

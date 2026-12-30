@@ -245,8 +245,6 @@ brief_ar: |-
 
   وإن كانت هناك عادة واحدة تستحقّ أن تأخذها من هذا كلّه، فهي التي تقف خلف كلّ مثال سبق: قبل أن تصمّم أيّ شيء، اذهب وانظر ماذا صار الشارع فعلًا. فنصف التدخّل موجود هناك عادةً، ينتظر من يجعله رسميًا.
 cover: /uploads/how-i-read-a-street-cover-photo.jpg
-card_photo: /uploads/2.jpg
-card_photo_ar: /uploads/2-ar.jpg
 cover_alt: "A man and schoolchildren walking past a street corner in Amman, with the city behind them"
 cover_alt_ar: "رجل وأطفال مدرسة يمشون عند زاوية شارع في عمّان، والمدينة خلفهم"
 topics:

@@ -60,7 +60,7 @@
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="{{ title }}" data-ar="{{ ar_title | plainArabic }}" />
 {%- else -%}
-<meta property="og:image" content="{{ site.url }}/uploads/site/share-city-en.jpg" data-ar="{{ site.url }}/uploads/site/share-city-ar.jpg" />
+<meta property="og:image" content="{{ site.url }}/uploads/site/share-en.jpg" data-ar="{{ site.url }}/uploads/site/share-ar.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Mudun Lab: cities built for the people who live in them" data-ar="مدن لاب: مدن تبنى لمن يعيشون فيها" />
@@ -139,13 +139,11 @@
 }
 </script>
 {% endfor %}
-<link rel="preload" as="font" type="font/woff2" href="/uploads/fonts/archivo-wide-latin-800-normal.woff2" crossorigin data-only="en">
+<link rel="preload" as="font" type="font/woff2" href="/uploads/fonts/{% if page.url == "/" %}archivo-latin-800{% else %}archivo-latin-700{% endif %}-normal.woff2" crossorigin data-only="en">
 <link rel="preload" as="font" type="font/woff2" href="/uploads/fonts/ibm-plex-sans-latin-400-normal.woff2" crossorigin data-only="en">
-<link rel="preload" as="font" type="font/woff2" href="/uploads/fonts/alexandria-arabic-800-normal.woff2" crossorigin data-only="ar">
+<link rel="preload" as="font" type="font/woff2" href="/uploads/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2" crossorigin data-only="ar">
 <link rel="preload" as="font" type="font/woff2" href="/uploads/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" crossorigin data-only="ar">
-{% if page.url == "/" %}<link rel="preload" as="image" type="image/svg+xml" href="/uploads/site/amman-roads.svg" fetchpriority="high">
-{% if site.logo_photo %}<link rel="preload" as="image" type="image/webp" href="{{ site.logo_photo }}">
-{% endif %}{% endif %}<style>
+<style>
 {% include "fonts.css" %}
 {% include "styles.css" %}
 </style>
@@ -212,7 +210,7 @@
         </div>
       </div>
       <div class="colophon">
-        <span>© <span id="yr"></span> Mudun Lab <bdi>مدن لاب</bdi></span>
+        <span>© <span id="yr"></span> Mudun Lab · مدن لاب</span>
         <span data-en="Independent and non-commercial, based in Amman" data-ar="مستقلّة وغير تجارية، مقرّها عمّان"></span>
       </div>
     </div>

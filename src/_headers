@@ -32,16 +32,6 @@
 /uploads/*
   Cache-Control: public, max-age=2592000
 
-# The three bus map files belong to the bus map page. This asks Google to list the page, not the file.
-/uploads/field/uj/print-amman-lines-A1.pdf
-  Link: <https://mudunlab.org/ar/field/uj-mobility/>; rel="canonical"
-
-/uploads/field/uj/print-uj-campus-stops-A1.pdf
-  Link: <https://mudunlab.org/ar/field/uj-mobility/>; rel="canonical"
-
-/uploads/field/uj/print-governorate-lines-A1.pdf
-  Link: <https://mudunlab.org/ar/field/uj-mobility/>; rel="canonical"
-
 /uploads/site/*
   ! Cache-Control
   Cache-Control: public, max-age=604800

@@ -1,10 +1,8 @@
-/* The site's typefaces, served from the site itself (no Google Fonts).
-   Headlines: Archivo, cut wide and heavy to sit with the logo, and Alexandria for Arabic.
-   Everything else: IBM Plex. All three are free fonts under the SIL Open Font License. */
-@font-face{font-family:'Archivo Wide';font-weight:650;font-display:swap;src:url('/uploads/fonts/archivo-wide-latin-650-normal.woff2') format('woff2')}
-@font-face{font-family:'Archivo Wide';font-weight:800;font-display:swap;src:url('/uploads/fonts/archivo-wide-latin-800-normal.woff2') format('woff2')}
-@font-face{font-family:'Alexandria';font-weight:650;font-display:swap;src:url('/uploads/fonts/alexandria-arabic-650-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC}
-@font-face{font-family:'Alexandria';font-weight:800;font-display:swap;src:url('/uploads/fonts/alexandria-arabic-800-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC}
+/* The site's three typefaces, served from the site itself (no Google Fonts). */
+@font-face{font-family:'Archivo';font-weight:500;font-display:swap;src:url('/uploads/fonts/archivo-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Archivo';font-weight:600;font-display:swap;src:url('/uploads/fonts/archivo-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Archivo';font-weight:700;font-display:swap;src:url('/uploads/fonts/archivo-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Archivo';font-weight:800;font-display:swap;src:url('/uploads/fonts/archivo-latin-800-normal.woff2') format('woff2')}
 @font-face{font-family:'IBM Plex Sans';font-weight:400;font-display:swap;src:url('/uploads/fonts/ibm-plex-sans-latin-400-normal.woff2') format('woff2')}
 @font-face{font-family:'IBM Plex Sans';font-weight:500;font-display:swap;src:url('/uploads/fonts/ibm-plex-sans-latin-500-normal.woff2') format('woff2')}
 @font-face{font-family:'IBM Plex Sans';font-weight:600;font-display:swap;src:url('/uploads/fonts/ibm-plex-sans-latin-600-normal.woff2') format('woff2')}

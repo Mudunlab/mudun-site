@@ -223,7 +223,7 @@ function articleData(piece, site, language) {
     headline: arabic ? plainArabic(piece.title_ar) : piece.title_en,
     alternativeHeadline: piece.title_ar && piece.title_ar !== piece.title_en ? (arabic ? piece.title_en : piece.title_ar) : undefined,
     description: arabic ? plainArabic(piece.why_ar) : piece.why_en,
-    image: encodeURI(decodeURI(site.url + (text(piece.cover) || "/uploads/site/share-city-en.jpg"))),
+    image: encodeURI(decodeURI(site.url + (text(piece.cover) || "/uploads/site/share-en.jpg"))),
     author,
     creditText: people[0].team && people[0].en !== "Mudun Lab" ? people[0].en : undefined,
     publisher: org,
@@ -261,19 +261,6 @@ function trailData(url, titleEn, titleAr, language) {
 }
 
 module.exports = function (eleventyConfig) {
-  // The homepage opens with the newest piece marked "Featured" at /admin (or simply
-  // the newest one), then the others by date.
-  eleventyConfig.addFilter("leadFirst", (items) => {
-    const lead = items.find((i) => i.entry.data.featured) || items[0];
-    return lead ? [lead, ...items.filter((i) => i !== lead)] : items;
-  });
-
-  // Is a bus line's colour too pale for a white number on it?
-  eleventyConfig.addFilter("isPale", (hex) => {
-    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
-    return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05) < 3.6;
-  });
-
   eleventyConfig.addFilter("authorList", authorList);
   eleventyConfig.addFilter("articleData", articleData);
   eleventyConfig.addFilter("cleanLink", cleanLink);

@@ -8,12 +8,13 @@ ar_description: "كلّ ما يساعد على فهم كيف تعمل مدينة
 {% import "entry-card.njk" as cardlib %}
   <section class="view active" id="view-research">
     <div class="wrap">
-      <div class="page-head">
+      <div class="sec-head">
         <h1 data-en="Research on Jordan's cities" data-ar="أبحاثٌ عن مدن الأردن"></h1>
-        <p class="lede"
+        <p class="lede" style="margin-top:1rem"
            data-en="Anything that helps explain how a city in Jordan works: a full study, a survey, a count on one street, a map, a student project. Each piece opens with a short brief anyone can read, with the full file attached when there is one. We review every piece before it goes up."
            data-ar="كلّ ما يساعد على فهم كيف تعمل مدينةٌ في الأردن: دراسة كاملة، استبيان، تعدادٌ في شارع واحد، خريطة، مشروع طلابي. تبدأ كلّ مادّة بملخّصٍ قصير يستطيع أيّ شخص قراءته، ومعها الملف الكامل إن وُجد. نراجع كلّ مادّة قبل نشرها."></p>
       </div>
+
 
       {# Only show filters for categories that actually have a piece, and only when there's more than one #}
       {% set used = [] %}
@@ -29,10 +30,9 @@ ar_description: "كلّ ما يساعد على فهم كيف تعمل مدينة
 {% for entry in collections.research %}{{ cardlib.card(entry, "research", categories, "h2") }}{% endfor %}
       </div>
 
-      <div class="call">
-        <p data-en="It does not have to be a full study. If you have measured, mapped or surveyed something in a city in Jordan, send it to us."
-           data-ar="لا يُشترط أن تكون دراسة كاملة. إن كان لديك قياس أو خريطة أو استبيان عن مدينةٍ في الأردن، أرسله إلينا."></p>
-        <a class="btn btn-primary" href="/publish/" data-en="Publish your research" data-ar="انشُر بحثك"></a>
-      </div>
+      <p style="margin-top:26px;color:var(--asphalt-soft);max-width:60ch"
+         data-en="It does not have to be a full study. If you have measured, mapped or surveyed something in a city in Jordan, send it to us."
+         data-ar="لا يُشترط أن تكون دراسة كاملة. إن كان لديك قياس أو خريطة أو استبيان عن مدينةٍ في الأردن، أرسله إلينا."></p>
+      <a class="btn btn-ghost" href="/publish/" style="margin-top:6px" data-en="Publish your research" data-ar="انشُر بحثك"></a>
     </div>
   </section>
